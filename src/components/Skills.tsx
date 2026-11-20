@@ -20,9 +20,9 @@ export const Skills: React.FC = () => {
       title: 'Languages',
       icon: Code2,
       skills: [
-        { name: 'Python', level: 'Intermediate', note: 'Scripting, Automation & ML', badge: 'Core' },
+        { name: 'Python', level: 'Familiar', note: 'Scripting, Automation & ML', badge: 'Core' },
         { name: 'C++', level: 'Intermediate', note: 'Data Structures, Algorithms & Logic', badge: 'DSA' },
-        { name: 'JavaScript', level: 'Familiar', note: 'DOM manipulation & Modern Web', badge: 'Web' },
+        { name: 'JavaScript', level: 'Intermediate', note: 'DOM manipulation & Modern Web', badge: 'Web' },
         { name: 'SQL', level: 'Familiar', note: 'Relational Queries & Database Design', badge: 'Data' },
       ],
     },
