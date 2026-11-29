@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { Mail, Send, Copy, Check, MapPin, Sparkles, MessageSquare } from 'lucide-react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { Mail, Send, Copy, Check, MapPin, Sparkles, MessageSquare, ArrowUpRight } from 'lucide-react';
 import { LinkedInIcon, GitHubIcon } from './Icons';
 import confetti from 'canvas-confetti';
 
@@ -17,28 +18,24 @@ export const Contact: React.FC = () => {
       return;
     }
 
-    // Fire confetti effect
     try {
       confetti({
-        particleCount: 75,
-        spread: 60,
+        particleCount: 80,
+        spread: 70,
         origin: { y: 0.7 },
-        colors: ['#a855f7', '#38bdf8', '#ec4899'],
+        colors: ['#a855f7', '#38bdf8', '#10b981'],
       });
     } catch {}
 
     const fullMessage = `Name: ${formData.name}\nEmail: ${formData.email}\n\nMessage:\n${formData.message}`;
-    
-    // Copy to clipboard as a safe backup
     navigator.clipboard.writeText(fullMessage);
     setCopiedMessage(true);
     setSubmitted(true);
 
-    // Open mail client with pre-filled content
     const mailtoUrl = `mailto:${primaryEmail}?subject=${encodeURIComponent(
-      `Portfolio Inquiry from ${formData.name}`
+      `Inquiry from ${formData.name} (via Portfolio)`
     )}&body=${encodeURIComponent(
-      `Hello Pratik,\n\n${formData.message}\n\nFrom: ${formData.name} (${formData.email})`
+      `Hello Pratik,\n\n${formData.message}\n\nBest regards,\n${formData.name}\n${formData.email}`
     )}`;
 
     window.location.href = mailtoUrl;
@@ -51,33 +48,33 @@ export const Contact: React.FC = () => {
   };
 
   return (
-    <section id="contact" className="relative py-24">
+    <section id="contact" className="relative py-28 overflow-hidden">
       <div className="mx-auto max-w-6xl px-6">
         <div className="space-y-3">
-          <div className="inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-primary">
+          <div className="inline-flex items-center gap-2 rounded-full border border-primary/25 bg-primary/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-primary">
             <Mail size={13} />
-            Let's Connect
+            Direct Communication
           </div>
-          <h2 className="font-display text-5xl font-bold tracking-tight sm:text-6xl">
+          <h2 className="font-display text-5xl font-bold tracking-tight sm:text-6xl text-foreground">
             GET IN TOUCH
           </h2>
-          <p className="max-w-xl text-muted-foreground">
-            Whether you have an internship opportunity, a project collaboration, or just want to chat about AI/ML.
+          <p className="max-w-xl text-sm sm:text-base text-muted-foreground">
+            Whether for summer internships, research collaboration, or discussions around machine learning systems.
           </p>
         </div>
 
-        <div className="mt-12 grid gap-10 lg:grid-cols-12">
-          {/* Left: Contact Info & Channels */}
+        <div className="mt-14 grid gap-10 lg:grid-cols-12">
+          {/* Left: Contact Channels Card */}
           <div className="space-y-6 lg:col-span-5">
-            <div className="glass-card rounded-3xl p-7 space-y-6">
+            <div className="glass-panel rounded-[2rem] p-7 sm:p-8 space-y-7 shadow-xl">
               <h3 className="font-display text-3xl tracking-wide text-foreground">
-                DIRECT CHANNELS
+                COMMUNICATION HUB
               </h3>
 
               {/* Email Card with 1-Click Copy */}
               <div className="rounded-2xl border border-border bg-card/60 p-4 space-y-2">
-                <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-                  Primary Email
+                <span className="text-[11px] font-mono font-semibold uppercase tracking-wider text-muted-foreground">
+                  Primary Inbox
                 </span>
                 <div className="flex items-center justify-between gap-2">
                   <span className="font-mono text-sm font-semibold text-primary break-all">
@@ -86,7 +83,7 @@ export const Contact: React.FC = () => {
                   <button
                     onClick={handleCopyEmail}
                     aria-label="Copy email address"
-                    className="flex items-center gap-1.5 rounded-xl border border-border bg-secondary/60 px-3 py-1.5 text-xs font-bold hover:border-primary hover:text-primary transition-colors shrink-0"
+                    className="flex items-center gap-1.5 rounded-xl border border-border bg-secondary/80 px-3 py-1.5 text-xs font-bold hover:border-primary hover:text-primary transition-colors shrink-0 active:scale-95"
                   >
                     {copiedEmail ? <Check size={13} className="text-emerald-400" /> : <Copy size={13} />}
                     <span>{copiedEmail ? 'Copied' : 'Copy'}</span>
@@ -94,54 +91,54 @@ export const Contact: React.FC = () => {
                 </div>
               </div>
 
-              {/* Social links */}
+              {/* Social Channels */}
               <div className="space-y-3">
                 <a
                   href="https://www.linkedin.com/in/pratik1117"
                   target="_blank"
                   rel="noreferrer"
-                  className="flex items-center justify-between rounded-2xl border border-border bg-card/60 p-4 transition-all hover:border-primary/50 hover:text-primary"
+                  className="group flex items-center justify-between rounded-2xl border border-border bg-card/50 p-4 transition-all hover:border-primary/50 hover:bg-card"
                 >
                   <div className="flex items-center gap-3">
-                    <div className="rounded-xl bg-primary/10 p-2 text-primary">
+                    <div className="rounded-xl bg-primary/10 p-2.5 text-primary group-hover:scale-110 transition-transform">
                       <LinkedInIcon size={18} />
                     </div>
                     <div>
-                      <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-                        LinkedIn
+                      <p className="text-[11px] font-mono uppercase tracking-wider text-muted-foreground">
+                        LinkedIn Profile
                       </p>
                       <p className="text-sm font-semibold text-foreground">pratik1117</p>
                     </div>
                   </div>
-                  <span className="text-xs font-semibold text-primary">Connect ↗</span>
+                  <ArrowUpRight size={16} className="text-muted-foreground group-hover:text-primary transition-colors" />
                 </a>
 
                 <a
                   href="https://github.com/pratikpatil1117"
                   target="_blank"
                   rel="noreferrer"
-                  className="flex items-center justify-between rounded-2xl border border-border bg-card/60 p-4 transition-all hover:border-primary/50 hover:text-primary"
+                  className="group flex items-center justify-between rounded-2xl border border-border bg-card/50 p-4 transition-all hover:border-primary/50 hover:bg-card"
                 >
                   <div className="flex items-center gap-3">
-                    <div className="rounded-xl bg-primary/10 p-2 text-primary">
+                    <div className="rounded-xl bg-primary/10 p-2.5 text-primary group-hover:scale-110 transition-transform">
                       <GitHubIcon size={18} />
                     </div>
                     <div>
-                      <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-                        GitHub
+                      <p className="text-[11px] font-mono uppercase tracking-wider text-muted-foreground">
+                        GitHub Workspace
                       </p>
                       <p className="text-sm font-semibold text-foreground">pratikpatil1117</p>
                     </div>
                   </div>
-                  <span className="text-xs font-semibold text-primary">Follow ↗</span>
+                  <ArrowUpRight size={16} className="text-muted-foreground group-hover:text-primary transition-colors" />
                 </a>
 
-                <div className="flex items-center gap-3 rounded-2xl border border-border bg-card/60 p-4 text-muted-foreground">
-                  <div className="rounded-xl bg-primary/10 p-2 text-primary">
+                <div className="flex items-center gap-3 rounded-2xl border border-border bg-card/50 p-4 text-muted-foreground">
+                  <div className="rounded-xl bg-primary/10 p-2.5 text-primary">
                     <MapPin size={18} />
                   </div>
                   <div>
-                    <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+                    <p className="text-[11px] font-mono uppercase tracking-wider text-muted-foreground">
                       Base Location
                     </p>
                     <p className="text-sm font-semibold text-foreground">Pune, Maharashtra, India</p>
@@ -151,89 +148,96 @@ export const Contact: React.FC = () => {
             </div>
           </div>
 
-          {/* Right: Contact Form */}
+          {/* Right: Modern Linear-style Contact Form */}
           <div className="lg:col-span-7">
-            <div className="glass-card rounded-3xl p-7 sm:p-9">
+            <div className="glass-panel rounded-[2rem] p-7 sm:p-10 shadow-xl">
               <h3 className="font-display text-3xl tracking-wide text-foreground">
-                SEND A MESSAGE
+                TRANSMIT MESSAGE
               </h3>
               <p className="mt-1 text-xs text-muted-foreground">
-                Fills and launches your email client instantly, with a clipboard copy backup so no message is ever lost.
+                Pre-formats and triggers direct email dispatch, backed by instant clipboard duplication.
               </p>
 
-              {submitted ? (
-                <div className="mt-6 rounded-2xl border border-emerald-500/30 bg-emerald-500/10 p-6 text-center space-y-4">
-                  <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-emerald-500/20 text-emerald-400">
-                    <Check size={24} />
-                  </div>
-                  <h4 className="font-display text-2xl text-foreground">Message Prepared!</h4>
-                  <p className="text-xs text-muted-foreground leading-relaxed max-w-md mx-auto">
-                    Your message has been copied to your clipboard and your mail client has been opened to{' '}
-                    <span className="font-bold text-foreground">{primaryEmail}</span>.
-                  </p>
-                  <button
-                    onClick={() => {
-                      setSubmitted(false);
-                      setFormData({ name: '', email: '', message: '' });
-                    }}
-                    className="rounded-full bg-primary px-5 py-2 text-xs font-semibold text-primary-foreground hover:bg-primary/90"
+              <AnimatePresence mode="wait">
+                {submitted ? (
+                  <motion.div
+                    initial={{ opacity: 0, scale: 0.95 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    exit={{ opacity: 0, scale: 0.95 }}
+                    className="mt-7 rounded-2xl border border-emerald-500/30 bg-emerald-500/10 p-8 text-center space-y-4"
                   >
-                    Send Another Note
-                  </button>
-                </div>
-              ) : (
-                <form onSubmit={handleSubmit} className="mt-6 space-y-4">
-                  <div>
-                    <label className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-                      Your Name
-                    </label>
-                    <input
-                      type="text"
-                      required
-                      value={formData.name}
-                      onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                      placeholder="e.g. Sarah Jenkins"
-                      className="mt-1.5 w-full rounded-xl border border-border bg-card/60 px-4 py-3 text-sm text-foreground outline-none transition-colors focus:border-primary"
-                    />
-                  </div>
+                    <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-emerald-500/20 text-emerald-400">
+                      <Check size={28} />
+                    </div>
+                    <h4 className="font-display text-3xl text-foreground">Transmission Prepared!</h4>
+                    <p className="text-xs text-muted-foreground leading-relaxed max-w-md mx-auto">
+                      Your draft has been copied to your clipboard and your native email client has been summoned for{' '}
+                      <span className="font-bold text-foreground">{primaryEmail}</span>.
+                    </p>
+                    <button
+                      onClick={() => {
+                        setSubmitted(false);
+                        setFormData({ name: '', email: '', message: '' });
+                      }}
+                      className="rounded-full bg-primary px-6 py-2.5 text-xs font-semibold text-primary-foreground hover:bg-primary/90 transition-transform active:scale-95"
+                    >
+                      Send Another Transmission
+                    </button>
+                  </motion.div>
+                ) : (
+                  <form onSubmit={handleSubmit} className="mt-7 space-y-5">
+                    <div>
+                      <label className="text-xs font-mono font-semibold uppercase tracking-wider text-muted-foreground">
+                        Your Full Name
+                      </label>
+                      <input
+                        type="text"
+                        required
+                        value={formData.name}
+                        onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                        placeholder="e.g. Alex Morgan"
+                        className="mt-1.5 w-full rounded-xl border border-border bg-card/60 px-4 py-3.5 text-sm text-foreground outline-none transition-all focus:border-primary focus:ring-1 focus:ring-primary/50"
+                      />
+                    </div>
 
-                  <div>
-                    <label className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-                      Email Address
-                    </label>
-                    <input
-                      type="email"
-                      required
-                      value={formData.email}
-                      onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                      placeholder="e.g. sarah@example.com"
-                      className="mt-1.5 w-full rounded-xl border border-border bg-card/60 px-4 py-3 text-sm text-foreground outline-none transition-colors focus:border-primary"
-                    />
-                  </div>
+                    <div>
+                      <label className="text-xs font-mono font-semibold uppercase tracking-wider text-muted-foreground">
+                        Electronic Mail Address
+                      </label>
+                      <input
+                        type="email"
+                        required
+                        value={formData.email}
+                        onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                        placeholder="e.g. alex@company.com"
+                        className="mt-1.5 w-full rounded-xl border border-border bg-card/60 px-4 py-3.5 text-sm text-foreground outline-none transition-all focus:border-primary focus:ring-1 focus:ring-primary/50"
+                      />
+                    </div>
 
-                  <div>
-                    <label className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-                      Your Message
-                    </label>
-                    <textarea
-                      required
-                      rows={4}
-                      value={formData.message}
-                      onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                      placeholder="Hi Pratik, I came across your portfolio and wanted to discuss..."
-                      className="mt-1.5 w-full rounded-xl border border-border bg-card/60 px-4 py-3 text-sm text-foreground outline-none transition-colors focus:border-primary resize-none"
-                    />
-                  </div>
+                    <div>
+                      <label className="text-xs font-mono font-semibold uppercase tracking-wider text-muted-foreground">
+                        Message Content
+                      </label>
+                      <textarea
+                        required
+                        rows={4}
+                        value={formData.message}
+                        onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+                        placeholder="Hello Pratik, we reviewed your machine learning projects and would love to connect..."
+                        className="mt-1.5 w-full rounded-xl border border-border bg-card/60 px-4 py-3.5 text-sm text-foreground outline-none transition-all focus:border-primary focus:ring-1 focus:ring-primary/50 resize-none"
+                      />
+                    </div>
 
-                  <button
-                    type="submit"
-                    className="flex w-full items-center justify-center gap-2 rounded-xl bg-primary py-3.5 text-sm font-semibold text-primary-foreground shadow-lg shadow-primary/20 transition-all hover:bg-primary/90 hover:scale-[1.01]"
-                  >
-                    <Send size={16} />
-                    <span>Send Message to Pratik</span>
-                  </button>
-                </form>
-              )}
+                    <button
+                      type="submit"
+                      className="flex w-full items-center justify-center gap-2 rounded-xl bg-primary py-4 text-sm font-semibold text-primary-foreground shadow-lg shadow-primary/25 transition-all hover:bg-primary/90 hover:scale-[1.01] active:scale-[0.99]"
+                    >
+                      <Send size={16} />
+                      <span>Dispatch Message</span>
+                    </button>
+                  </form>
+                )}
+              </AnimatePresence>
             </div>
           </div>
         </div>

@@ -1,11 +1,12 @@
 import React, { useState, useEffect } from 'react';
+import { CustomCursor } from './components/CustomCursor';
 import { Navbar } from './components/Navbar';
 import { NeuralBackground } from './components/NeuralBackground';
 import { Hero } from './components/Hero';
 import { Journey } from './components/Journey';
 import { Skills } from './components/Skills';
-import { PlaygroundSection } from './components/PlaygroundSection';
 import { Projects } from './components/Projects';
+import { PlaygroundSection } from './components/PlaygroundSection';
 import { GitHubActivity } from './components/GitHubActivity';
 import { MiniTerminal } from './components/MiniTerminal';
 import { LearningJournal } from './components/LearningJournal';
@@ -38,26 +39,29 @@ export const App: React.FC = () => {
 
   return (
     <div className="relative min-h-screen bg-background text-foreground transition-colors duration-300">
-      {/* Interactive Background */}
+      {/* Modern Custom Cursor & Spotlight */}
+      <CustomCursor />
+
+      {/* Subtle Mesh & Synaptic Background */}
       <NeuralBackground />
 
-      {/* Navigation */}
+      {/* Floating Dynamic Dock Navbar */}
       <Navbar isDark={isDark} toggleTheme={toggleTheme} />
 
-      {/* Main Sections */}
+      {/* Main Experience Flow */}
       <main className="relative z-10">
         <Hero />
         <Journey />
         <Skills />
-        <PlaygroundSection />
         <Projects />
+        <PlaygroundSection />
         <GitHubActivity />
         <MiniTerminal />
         <LearningJournal />
         <Contact />
       </main>
 
-      {/* Footer */}
+      {/* Status Footer */}
       <Footer />
     </div>
   );

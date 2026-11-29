@@ -1,15 +1,35 @@
 import React, { useState, useEffect } from 'react';
-import { ArrowUp, Heart, Code2 } from 'lucide-react';
+import { ArrowUp, Sparkles, Terminal, Heart } from 'lucide-react';
+import { GitHubIcon, LinkedInIcon } from './Icons';
 
 export const Footer: React.FC = () => {
   const [showTopBtn, setShowTopBtn] = useState(false);
+  const [currentTime, setCurrentTime] = useState('');
 
   useEffect(() => {
     const handleScroll = () => {
       setShowTopBtn(window.scrollY > 400);
     };
-    window.addEventListener('scroll', handleScroll);
+    window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  useEffect(() => {
+    const updateTime = () => {
+      const now = new Date();
+      setCurrentTime(
+        now.toLocaleTimeString('en-US', {
+          timeZone: 'Asia/Kolkata',
+          hour: '2-digit',
+          minute: '2-digit',
+          second: '2-digit',
+          hour12: true,
+        })
+      );
+    };
+    updateTime();
+    const interval = setInterval(updateTime, 1000);
+    return () => clearInterval(interval);
   }, []);
 
   const scrollToTop = () => {
@@ -17,32 +37,72 @@ export const Footer: React.FC = () => {
   };
 
   return (
-    <footer className="relative border-t border-border/80 bg-card/20 py-12">
-      <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-6 px-6 text-center sm:flex-row sm:text-left">
-        <div className="space-y-1">
-          <p className="font-display text-2xl tracking-wider text-foreground">
-            PRATIK KHUPSE
-          </p>
-          <p className="text-xs text-muted-foreground">
-            B.Tech AIML · Zeal College of Engineering & Research, Pune
-          </p>
+    <footer className="relative border-t border-border/70 bg-card/25 py-14 overflow-hidden">
+      <div className="mx-auto max-w-6xl px-6">
+        <div className="flex flex-col gap-8 md:flex-row md:items-center md:justify-between">
+          {/* Brand & Academic Info */}
+          <div className="space-y-1.5">
+            <p className="font-display text-3xl tracking-wider text-foreground">
+              PRATIK KHUPSE
+            </p>
+            <p className="text-xs text-muted-foreground">
+              B.Tech Artificial Intelligence & Machine Learning · Zeal College of Engineering & Research, Pune
+            </p>
+          </div>
+
+          {/* System Status & Local Time (Vercel / Linear Style) */}
+          <div className="flex flex-wrap items-center gap-4 text-xs font-mono">
+            <div className="flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3.5 py-1 text-emerald-400">
+              <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
+              <span>All Systems Operational</span>
+            </div>
+
+            <div className="rounded-full border border-border/80 bg-card/60 px-3.5 py-1 text-muted-foreground">
+              <span>IST (Pune): </span>
+              <span className="text-foreground font-semibold">{currentTime || '11:45 PM'}</span>
+            </div>
+          </div>
         </div>
 
-        <p className="text-xs text-muted-foreground flex items-center justify-center gap-1.5">
-          <span>Building</span> · <span>Learning</span> · <span>Evolving</span>
-        </p>
+        {/* Divider */}
+        <div className="mt-8 border-t border-border/50 pt-8 flex flex-col items-center justify-between gap-4 text-xs text-muted-foreground sm:flex-row">
+          <p>© {new Date().getFullYear()} Pratik Khupse. Designed with Apple × Vercel aesthetic.</p>
 
-        <p className="text-xs text-muted-foreground">
-          © {new Date().getFullYear()} Pratik Khupse. All rights reserved.
-        </p>
+          <div className="flex items-center gap-5">
+            <a
+              href="https://github.com/pratikpatil1117"
+              target="_blank"
+              rel="noreferrer"
+              className="hover:text-primary transition-colors flex items-center gap-1.5"
+            >
+              <GitHubIcon size={14} />
+              <span>GitHub</span>
+            </a>
+            <a
+              href="https://www.linkedin.com/in/pratik1117"
+              target="_blank"
+              rel="noreferrer"
+              className="hover:text-primary transition-colors flex items-center gap-1.5"
+            >
+              <LinkedInIcon size={14} />
+              <span>LinkedIn</span>
+            </a>
+            <a
+              href="mailto:pratikkhupse07@gmail.com"
+              className="hover:text-primary transition-colors"
+            >
+              Email
+            </a>
+          </div>
+        </div>
       </div>
 
-      {/* Floating Back-to-Top Button (Repositioned to bottom-6 right-6 with good z-index) */}
+      {/* Floating Back-to-Top Button */}
       {showTopBtn && (
         <button
           onClick={scrollToTop}
           aria-label="Back to top"
-          className="fixed bottom-6 right-6 z-40 flex h-11 w-11 items-center justify-center rounded-full border border-primary/40 bg-card/80 text-primary shadow-xl backdrop-blur-md transition-all hover:bg-primary hover:text-white hover:scale-110"
+          className="fixed bottom-6 right-6 z-40 flex h-11 w-11 items-center justify-center rounded-full border border-primary/40 bg-card/90 text-primary shadow-2xl backdrop-blur-md transition-all hover:bg-primary hover:text-white hover:scale-110 active:scale-95"
         >
           <ArrowUp size={18} />
         </button>

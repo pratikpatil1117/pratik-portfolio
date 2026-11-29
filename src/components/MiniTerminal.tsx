@@ -1,5 +1,6 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { Terminal as TerminalIcon, Sparkles } from 'lucide-react';
+import { motion } from 'framer-motion';
+import { Terminal as TerminalIcon, Sparkles, Copy, Check } from 'lucide-react';
 
 interface TerminalMessage {
   kind: 'in' | 'out';
@@ -8,8 +9,8 @@ interface TerminalMessage {
 
 export const MiniTerminal: React.FC = () => {
   const [messages, setMessages] = useState<TerminalMessage[]>([
-    { kind: 'out', text: "Welcome to pratik@portfolio v2.4 (x86_64-pc-linux-gnu)" },
-    { kind: 'out', text: "Type 'help' to inspect commands, or click any chip below." },
+    { kind: 'out', text: "● pratik-portfolio-os (x86_64-pc-linux-gnu)" },
+    { kind: 'out', text: "Type 'help' to inspect commands or click the chips below." },
   ]);
   const [inputVal, setInputVal] = useState<string>('');
   const screenRef = useRef<HTMLDivElement | null>(null);
@@ -22,36 +23,36 @@ export const MiniTerminal: React.FC = () => {
 
   const commandRegistry: Record<string, string[]> = {
     help: [
-      'AVAILABLE SYSTEM COMMANDS:',
+      'AVAILABLE COMMANDS:',
       '  about       - Summary biography & objective',
       '  skills      - Technical proficiency & frameworks',
       '  education   - Academic qualifications & college info',
       '  projects    - Active codebases and live prototypes',
       '  contact     - Direct contact channels & social links',
       '  neofetch    - System hardware and environment summary',
-      '  matrix      - Stream data feed simulation',
+      '  matrix      - Simulated neural stream',
       '  sudo        - Request elevated root privileges',
       '  clear       - Wipe terminal buffer',
     ],
     about: [
       'PRATIK KHUPSE',
       'B.Tech AIML Undergraduate @ Zeal College of Engineering & Research, Pune.',
-      'Core interest: Bridging algorithmic theory, deep learning models, and modern web UX.',
+      'Obsessed with algorithmic optimization, neural models, and Apple-grade interfaces.',
     ],
     skills: [
-      'Languages : Python (ML/Scripting), C++ (DSA/Algorithms), JavaScript, SQL',
+      'Languages : Python (ML/Scripting), C++ (DSA/Algorithms), JavaScript/TS, SQL',
       'AI / ML   : NumPy, Pandas, Scikit-learn, TensorFlow, PyTorch',
-      'Tools     : Git, Jupyter Notebooks, VS Code, Linux, Docker',
+      'Tools     : Git, Jupyter Notebooks, VS Code, Linux, Docker, Tailwind',
     ],
     education: [
-      '1. B.Tech AIML (First Year) -> Zeal College of Engineering & Research, Narhe, Pune',
-      '2. Class XII (HSC)          -> 81.4%',
-      '3. Class X (SSC)            -> 84.2%',
+      '1. B.Tech AIML (First Year) -> Zeal College of Engineering & Research, Pune (Class of 2028)',
+      '2. Class XII (Science Stream) -> 81.40%',
+      '3. Class X (Matriculation)    -> 84.20%',
     ],
     projects: [
-      '1. Portfolio Website       -> Dark glassmorphism + interactive AI lab (This site)',
-      '2. Pattern & ML Playground -> Interactive 2D Decision Boundary & C++ star lab',
-      '3. Neural Note Synthesizer -> Deep learning lecture note extraction pipeline (In progress)',
+      '1. World-Class Portfolio OS   -> Apple × Vercel aesthetic (This site)',
+      '2. AI / ML Simulation Lab     -> 2D KNN decision boundary & C++ pattern engine',
+      '3. Neural Note Synthesizer     -> Transformer-based lecture intelligence pipeline',
     ],
     contact: [
       'Email    : pratikkhupse07@gmail.com',
@@ -68,15 +69,15 @@ export const MiniTerminal: React.FC = () => {
       'AIML neural layers initialized at 100%.',
     ],
     neofetch: [
-      '       /\\          pratik@portfolio-core',
-      '      /  \\         ---------------------',
+      '       /\\          pratik@portfolio-os',
+      '      /  \\         -------------------',
       '     /\\   \\        OS: Ubuntu 24.04 LTS (AIML Kernel 6.8)',
-      '    /      \\       Host: Zeal College Engineering Workstation',
-      '   /   ,,   \\      Kernel: 6.8.0-45-generic',
-      '  /   |  |  -\\     Uptime: 1st Year Undergrad',
-      ' /_-``    ``-_\\    Shell: bash 5.2.21',
-      '                   DE: React + Tailwind Glass',
-      '                   Memory: 16384MiB / 32768MiB',
+      '    /      \\       Host: Zeal Engineering Workstation',
+      '   /   ,,   \\      Kernel: 6.8.0-generic (x86_64)',
+      '  /   |  |  -\\     Uptime: Undergraduate (Class of 2028)',
+      ' /_-``    ``-_\\    Shell: zsh 5.9 (x86_64)',
+      '                   DE: React + Tailwind + Framer Motion',
+      '                   Memory: 16384MiB / 32768MiB (60 FPS)',
     ],
   };
 
@@ -117,18 +118,18 @@ export const MiniTerminal: React.FC = () => {
   };
 
   return (
-    <section className="relative py-24">
+    <section className="relative py-28 overflow-hidden bg-card/5">
       <div className="mx-auto max-w-6xl px-6">
         <div className="space-y-3">
-          <div className="inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-primary">
+          <div className="inline-flex items-center gap-2 rounded-full border border-primary/25 bg-primary/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-primary">
             <TerminalIcon size={13} />
-            Command Line Interface
+            Command Terminal
           </div>
-          <h2 className="font-display text-5xl font-bold tracking-tight sm:text-6xl">
+          <h2 className="font-display text-5xl font-bold tracking-tight sm:text-6xl text-foreground">
             MINI TERMINAL
           </h2>
-          <p className="max-w-xl text-muted-foreground">
-            A tiny sandbox terminal for command-line enthusiasts. Type commands or click the chips below.
+          <p className="max-w-xl text-sm sm:text-base text-muted-foreground">
+            A sandboxed browser CLI for command-line enthusiasts. Type commands or trigger quick chips.
           </p>
         </div>
 
@@ -139,7 +140,7 @@ export const MiniTerminal: React.FC = () => {
               <button
                 key={chip}
                 onClick={() => handleCommand(chip)}
-                className="chip rounded-full px-3.5 py-1.5 text-xs font-mono font-medium hover:border-primary hover:text-primary transition-colors"
+                className="chip rounded-full px-3.5 py-1.5 text-xs font-mono font-medium hover:border-primary hover:text-primary transition-all active:scale-95"
               >
                 ${' '}
                 <span className="text-primary font-bold">{chip}</span>
@@ -149,15 +150,15 @@ export const MiniTerminal: React.FC = () => {
         </div>
 
         {/* Terminal Window */}
-        <div className="glass-card mt-6 overflow-hidden rounded-3xl border border-border/80 shadow-2xl">
+        <div className="glass-panel mt-6 overflow-hidden rounded-[2rem] border border-border/80 shadow-2xl">
           {/* Top Title Bar */}
-          <div className="flex items-center justify-between border-b border-border/60 bg-card/60 px-5 py-3.5">
+          <div className="flex items-center justify-between border-b border-border/60 bg-card/70 px-5 py-3.5 backdrop-blur-md">
             <div className="flex items-center gap-2">
               <span className="h-3 w-3 rounded-full bg-rose-500/80" />
               <span className="h-3 w-3 rounded-full bg-amber-500/80" />
               <span className="h-3 w-3 rounded-full bg-emerald-500/80" />
               <span className="ml-2 font-mono text-xs font-medium text-muted-foreground">
-                pratik@portfolio: ~ (bash)
+                pratik@portfolio: ~ (zsh)
               </span>
             </div>
 
@@ -172,7 +173,7 @@ export const MiniTerminal: React.FC = () => {
             className="terminal-screen h-80 overflow-y-auto p-6 font-mono text-xs sm:text-sm leading-relaxed"
           >
             {messages.map((msg, i) => (
-              <div key={i} className="mb-1.5">
+              <div key={i} className="mb-2">
                 {msg.kind === 'in' ? (
                   <div className="flex items-center gap-2 text-primary font-bold">
                     <span>pratik@portfolio:~$</span>
@@ -191,8 +192,8 @@ export const MiniTerminal: React.FC = () => {
                 type="text"
                 value={inputVal}
                 onChange={(e) => setInputVal(e.target.value)}
-                placeholder="type a command... (e.g. 'help')"
-                aria-label="Terminal input"
+                placeholder="type a command... (e.g. 'neofetch')"
+                aria-label="Terminal command input"
                 className="flex-1 bg-transparent text-foreground outline-none font-mono"
               />
             </form>
