@@ -1,28 +1,111 @@
-import React, { useState, useEffect } from 'react';
-import { Mail, FileText, ArrowRight, Sparkles, MapPin } from 'lucide-react';
+import React, { useState, useEffect, useRef } from 'react';
+import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion';
+import { Mail, FileText, ArrowUpRight, Sparkles, MapPin, Terminal, Copy, Check } from 'lucide-react';
 import { GitHubIcon, LinkedInIcon } from './Icons';
+
+// Reusable Magnetic Button component
+const MagneticButton: React.FC<{
+  children: React.ReactNode;
+  className?: string;
+  onClick?: () => void;
+  href?: string;
+  target?: string;
+  rel?: string;
+}> = ({ children, className = '', onClick, href, target, rel }) => {
+  const ref = useRef<HTMLDivElement | null>(null);
+  const x = useMotionValue(0);
+  const y = useMotionValue(0);
+
+  const springConfig = { damping: 15, stiffness: 150, mass: 0.1 };
+  const smoothX = useSpring(x, springConfig);
+  const smoothY = useSpring(y, springConfig);
+
+  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (!ref.current) return;
+    const { clientX, clientY } = e;
+    const { left, top, width, height } = ref.current.getBoundingClientRect();
+    const centerX = left + width / 2;
+    const centerY = top + height / 2;
+    x.set((clientX - centerX) * 0.28);
+    y.set((clientY - centerY) * 0.28);
+  };
+
+  const handleMouseLeave = () => {
+    x.set(0);
+    y.set(0);
+  };
+
+  const Component = href ? motion.a : motion.button;
+
+  return (
+    <motion.div
+      ref={ref}
+      onMouseMove={handleMouseMove}
+      onMouseLeave={handleMouseLeave}
+      style={{ x: smoothX, y: smoothY }}
+      className="inline-block"
+    >
+      <Component
+        href={href}
+        target={target}
+        rel={rel}
+        onClick={onClick}
+        whileTap={{ scale: 0.96 }}
+        className={className}
+      >
+        {children}
+      </Component>
+    </motion.div>
+  );
+};
 
 export const Hero: React.FC = () => {
   const roles = [
     'AIML Undergraduate',
-    'C++ Programmer & DSA',
-    'Python & Machine Learning',
-    'Web Developer & Explorer'
+    'C++ Algorithms & DSA',
+    'Deep Learning Explorer',
+    'Full-Stack Developer'
   ];
 
   const [roleIndex, setRoleIndex] = useState(0);
   const [displayedText, setDisplayedText] = useState('');
   const [isDeleting, setIsDeleting] = useState(false);
+  const [copiedEmail, setCopiedEmail] = useState(false);
 
+  // 3D Card tilt motion values
+  const cardRef = useRef<HTMLDivElement | null>(null);
+  const mouseX = useMotionValue(0);
+  const mouseY = useMotionValue(0);
+
+  const rotateX = useSpring(useTransform(mouseY, [-0.5, 0.5], [10, -10]), { damping: 20, stiffness: 200 });
+  const rotateY = useSpring(useTransform(mouseX, [-0.5, 0.5], [-10, 10]), { damping: 20, stiffness: 200 });
+  const glareX = useTransform(mouseX, [-0.5, 0.5], ['0%', '100%']);
+  const glareY = useTransform(mouseY, [-0.5, 0.5], ['0%', '100%']);
+
+  const handleCardMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (!cardRef.current) return;
+    const rect = cardRef.current.getBoundingClientRect();
+    const xPct = (e.clientX - rect.left) / rect.width - 0.5;
+    const yPct = (e.clientY - rect.top) / rect.height - 0.5;
+    mouseX.set(xPct);
+    mouseY.set(yPct);
+  };
+
+  const handleCardMouseLeave = () => {
+    mouseX.set(0);
+    mouseY.set(0);
+  };
+
+  // Typewriter effect
   useEffect(() => {
     const currentFullText = roles[roleIndex];
-    const typingSpeed = isDeleting ? 40 : 80;
+    const typingSpeed = isDeleting ? 35 : 70;
 
     const timer = setTimeout(() => {
       if (!isDeleting) {
         setDisplayedText(currentFullText.substring(0, displayedText.length + 1));
         if (displayedText.length + 1 === currentFullText.length) {
-          setTimeout(() => setIsDeleting(true), 1800);
+          setTimeout(() => setIsDeleting(true), 2000);
         }
       } else {
         setDisplayedText(currentFullText.substring(0, displayedText.length - 1));
@@ -36,113 +119,205 @@ export const Hero: React.FC = () => {
     return () => clearTimeout(timer);
   }, [displayedText, isDeleting, roleIndex]);
 
+  const handleCopyEmail = () => {
+    navigator.clipboard.writeText('pratikkhupse07@gmail.com');
+    setCopiedEmail(true);
+    setTimeout(() => setCopiedEmail(false), 2000);
+  };
+
   return (
-    <section id="top" className="relative pt-32 pb-20 md:pt-44 md:pb-28">
+    <section id="top" className="relative pt-36 pb-20 md:pt-48 md:pb-28 overflow-hidden">
       <div className="mx-auto max-w-6xl px-6">
         <div className="grid items-center gap-12 lg:grid-cols-12">
-          {/* Left Column: Heading and Intro */}
-          <div className="space-y-6 lg:col-span-7">
-            <div className="inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-primary">
-              <Sparkles size={14} className="animate-spin" style={{ animationDuration: '4s' }} />
-              B.Tech AIML Undergraduate
-            </div>
+          {/* Left Column: Cinematic Typography & Staggered Motion */}
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+            className="space-y-7 lg:col-span-7"
+          >
+            {/* Status Pill Badge (Apple / Linear style) */}
+            <motion.div
+              initial={{ opacity: 0, scale: 0.9 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ delay: 0.15, duration: 0.5 }}
+              className="inline-flex items-center gap-2 rounded-full border border-primary/25 bg-primary/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-primary shadow-sm"
+            >
+              <span className="flex h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
+              <span>Available for Summer 2027 Internships</span>
+            </motion.div>
 
-            <div className="space-y-2">
-              <h1 className="font-display text-7xl font-extrabold tracking-tight sm:text-8xl md:text-9xl">
-                PRATIK <br />
+            {/* Main Headline */}
+            <div className="space-y-3">
+              <h1 className="font-display text-7xl font-extrabold tracking-tight sm:text-8xl lg:text-9xl text-foreground">
+                PRATIK{' '}
                 <span className="bg-gradient-to-r from-primary via-purple-400 to-accent bg-clip-text text-transparent">
                   KHUPSE
                 </span>
               </h1>
-              
+
+              {/* Dynamic Role Rotator */}
               <div className="flex items-center gap-2 font-display text-2xl uppercase tracking-wider text-muted-foreground sm:text-3xl">
-                <span>Focus:</span>
-                <span className="text-primary">{displayedText}</span>
+                <span>Engineering</span>
+                <span className="text-primary font-bold">{displayedText}</span>
                 <span className="inline-block h-6 w-0.5 bg-primary animate-pulse" />
               </div>
             </div>
 
+            {/* Description */}
             <p className="max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">
-              Turning ideas into digital experiences — one project, one pattern, one line of code at a time.
-              Focused on artificial intelligence, data structures in C++, and clean software design.
+              B.Tech Artificial Intelligence & Machine Learning student at{' '}
+              <span className="text-foreground font-medium">Zeal College of Engineering & Research, Pune</span>.
+              Obsessed with high-performance C++ systems, interactive intelligence, and clean, award-worthy web interfaces.
             </p>
 
-            {/* CTAs */}
+            {/* Magnetic CTA Buttons & Links */}
             <div className="flex flex-wrap items-center gap-3 pt-2">
-              <a
-                href="https://www.linkedin.com/in/pratik1117"
-                target="_blank"
-                rel="noreferrer"
-                className="flex items-center gap-2 rounded-full border border-border bg-card/60 px-5 py-2.5 text-sm font-medium transition-all hover:border-primary hover:bg-card hover:text-primary hover:shadow-lg hover:shadow-primary/10"
+              <MagneticButton
+                href="#projects"
+                className="flex items-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground shadow-lg shadow-primary/25 hover:bg-primary/90 transition-colors"
               >
-                <LinkedInIcon size={16} />
-                LinkedIn
-              </a>
+                <span>Explore Projects</span>
+                <ArrowUpRight size={16} />
+              </MagneticButton>
+
+              <MagneticButton
+                href="/Pratik-Khupse-Resume.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-2 rounded-full border border-border bg-card/60 px-5 py-3 text-sm font-medium text-foreground hover:border-primary/50 hover:text-primary transition-colors backdrop-blur-sm"
+              >
+                <FileText size={16} />
+                <span>Résumé</span>
+              </MagneticButton>
+
+              <button
+                onClick={handleCopyEmail}
+                aria-label="Copy email address"
+                className="flex items-center gap-2 rounded-full border border-border bg-card/60 px-4 py-3 text-xs font-mono font-medium text-muted-foreground hover:border-primary hover:text-primary transition-all backdrop-blur-sm"
+              >
+                {copiedEmail ? <Check size={14} className="text-emerald-400" /> : <Copy size={14} />}
+                <span>{copiedEmail ? 'Copied Email!' : 'pratikkhupse07@gmail.com'}</span>
+              </button>
+            </div>
+
+            {/* Social Pill Links */}
+            <div className="flex items-center gap-4 pt-2 text-xs text-muted-foreground">
+              <span className="font-semibold uppercase tracking-wider text-muted-foreground/60">Connect:</span>
               <a
                 href="https://github.com/pratikpatil1117"
                 target="_blank"
                 rel="noreferrer"
-                className="flex items-center gap-2 rounded-full border border-border bg-card/60 px-5 py-2.5 text-sm font-medium transition-all hover:border-primary hover:bg-card hover:text-primary hover:shadow-lg hover:shadow-primary/10"
+                className="flex items-center gap-1.5 hover:text-primary transition-colors"
               >
-                <GitHubIcon size={16} />
-                GitHub
+                <GitHubIcon size={14} />
+                <span>GitHub</span>
               </a>
+              <span className="opacity-30">·</span>
               <a
-                href="mailto:pratikkhupse07@gmail.com"
-                className="flex items-center gap-2 rounded-full border border-border bg-card/60 px-5 py-2.5 text-sm font-medium transition-all hover:border-primary hover:bg-card hover:text-primary hover:shadow-lg hover:shadow-primary/10"
-              >
-                <Mail size={16} />
-                Email
-              </a>
-              <a
-                href="/Pratik-Khupse-Resume.pdf"
+                href="https://www.linkedin.com/in/pratik1117"
                 target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-2 rounded-full bg-primary px-6 py-2.5 text-sm font-semibold text-primary-foreground shadow-lg shadow-primary/25 transition-all hover:bg-primary/90 hover:scale-105"
+                rel="noreferrer"
+                className="flex items-center gap-1.5 hover:text-primary transition-colors"
               >
-                <FileText size={16} />
-                Résumé
+                <LinkedInIcon size={14} />
+                <span>LinkedIn</span>
+              </a>
+              <span className="opacity-30">·</span>
+              <a
+                href="#contact"
+                className="flex items-center gap-1.5 hover:text-primary transition-colors"
+              >
+                <Mail size={14} />
+                <span>Direct Message</span>
               </a>
             </div>
-          </div>
+          </motion.div>
 
-          {/* Right Column: Hero Profile Card */}
-          <div className="lg:col-span-5">
+          {/* Right Column: 3D Tilt Card with Ray Glow & Shimmer */}
+          <motion.div
+            initial={{ opacity: 0, scale: 0.95 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ delay: 0.25, duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+            className="perspective-1000 lg:col-span-5"
+          >
             <div className="relative mx-auto max-w-sm">
-              {/* Subtle back glowing accent */}
-              <div className="absolute -inset-1 rounded-3xl bg-gradient-to-r from-primary to-accent opacity-30 blur-2xl transition duration-1000 group-hover:opacity-100" />
+              {/* Linear-style Ambient Ray */}
+              <div
+                aria-hidden="true"
+                className="absolute -inset-2 rounded-[2.5rem] bg-gradient-to-r from-primary via-purple-500 to-accent opacity-20 blur-2xl transition duration-700 pointer-events-none"
+              />
 
-              <div className="glass-card relative overflow-hidden rounded-3xl p-8 text-center">
-                {/* Monogram Icon */}
-                <div className="relative mx-auto mb-6 flex h-28 w-28 items-center justify-center rounded-full bg-gradient-to-br from-primary/20 via-primary/10 to-accent/20 border border-primary/30 shadow-inner">
+              {/* 3D Motion Card */}
+              <motion.div
+                ref={cardRef}
+                onMouseMove={handleCardMouseMove}
+                onMouseLeave={handleCardMouseLeave}
+                style={{ rotateX, rotateY, transformStyle: 'preserve-3d' }}
+                className="glass-panel relative overflow-hidden rounded-[2rem] p-8 text-center cursor-default shadow-2xl"
+              >
+                {/* Dynamic Spotlight Glare */}
+                <motion.div
+                  style={{
+                    background: `radial-gradient(circle at 50% 50%, rgba(255,255,255,0.08) 0%, transparent 60%)`,
+                    transform: 'translateZ(1px)',
+                  }}
+                  className="pointer-events-none absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity"
+                />
+
+                {/* Avatar Monogram */}
+                <div
+                  style={{ transform: 'translateZ(40px)' }}
+                  className="relative mx-auto mb-6 flex h-28 w-28 items-center justify-center rounded-full bg-gradient-to-br from-primary/20 via-purple-500/10 to-accent/20 border border-primary/30 shadow-inner"
+                >
                   <span className="font-display text-5xl font-bold tracking-wider text-primary">
                     PK
                   </span>
-                  <div className="absolute inset-0 rounded-full bg-primary/10 animate-ping opacity-25" style={{ animationDuration: '3s' }} />
+                  <div className="absolute inset-0 rounded-full bg-primary/10 animate-ping opacity-25 pointer-events-none" style={{ animationDuration: '3s' }} />
                 </div>
 
-                <h2 className="font-display text-4xl tracking-wide text-foreground">
-                  PRATIK KHUPSE
-                </h2>
-                <p className="mt-1 text-sm font-semibold text-primary">
-                  B.Tech AIML Student
-                </p>
-                <p className="mt-1 flex items-center justify-center gap-1.5 text-xs text-muted-foreground">
-                  <MapPin size={13} className="text-primary" />
-                  Zeal College of Engg. & Research · Pune, India
-                </p>
-
-                <div className="mt-6 flex items-center justify-center gap-2 rounded-full border border-emerald-500/20 bg-emerald-500/10 py-1.5 px-4 text-xs font-semibold text-emerald-400">
-                  <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
-                  Open to internships & collaborations
+                <div style={{ transform: 'translateZ(30px)' }}>
+                  <h2 className="font-display text-4xl tracking-wide text-foreground">
+                    PRATIK KHUPSE
+                  </h2>
+                  <p className="mt-1 text-sm font-semibold text-primary">
+                    B.Tech AIML Engineer
+                  </p>
+                  <p className="mt-1 flex items-center justify-center gap-1.5 text-xs text-muted-foreground">
+                    <MapPin size={13} className="text-primary" />
+                    Pune, Maharashtra, India
+                  </p>
                 </div>
 
-                <div className="mt-6 border-t border-border/60 pt-4 text-xs text-muted-foreground">
-                  Currently exploring neural network architectures and C++ algorithmic optimization.
+                {/* Quick Stack Badges */}
+                <div
+                  style={{ transform: 'translateZ(20px)' }}
+                  className="mt-6 flex flex-wrap justify-center gap-1.5"
+                >
+                  {['Python', 'C++', 'PyTorch', 'React', 'DSA'].map((t) => (
+                    <span
+                      key={t}
+                      className="rounded-full bg-secondary/80 border border-border/80 px-2.5 py-0.5 text-[11px] font-mono text-muted-foreground"
+                    >
+                      {t}
+                    </span>
+                  ))}
                 </div>
-              </div>
+
+                {/* Status Bar */}
+                <div
+                  style={{ transform: 'translateZ(20px)' }}
+                  className="mt-6 border-t border-border/60 pt-4 flex items-center justify-between text-xs text-muted-foreground"
+                >
+                  <span className="flex items-center gap-1.5">
+                    <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+                    Zeal College '28
+                  </span>
+                  <span className="font-mono text-primary">AIML First Year</span>
+                </div>
+              </motion.div>
             </div>
-          </div>
+          </motion.div>
         </div>
       </div>
     </section>

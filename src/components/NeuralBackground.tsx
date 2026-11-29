@@ -4,10 +4,15 @@ export const NeuralBackground: React.FC = () => {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
 
   useEffect(() => {
+    // Respect prefers-reduced-motion
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      return;
+    }
+
     const canvas = canvasRef.current;
     if (!canvas) return;
 
-    const ctx = canvas.getContext('2d');
+    const ctx = canvas.getContext('2d', { alpha: true });
     if (!ctx) return;
 
     let animationFrameId: number;
@@ -19,9 +24,9 @@ export const NeuralBackground: React.FC = () => {
       width = canvas.width = window.innerWidth;
       height = canvas.height = window.innerHeight;
     };
-    window.addEventListener('resize', handleResize);
+    window.addEventListener('resize', handleResize, { passive: true });
 
-    const mouse = { x: -1000, y: -1000, radius: 140 };
+    const mouse = { x: -1000, y: -1000, radius: 160 };
 
     const handleMouseMove = (e: MouseEvent) => {
       mouse.x = e.clientX;
@@ -33,10 +38,11 @@ export const NeuralBackground: React.FC = () => {
       mouse.y = -1000;
     };
 
-    window.addEventListener('mousemove', handleMouseMove);
-    window.addEventListener('mouseleave', handleMouseLeave);
+    window.addEventListener('mousemove', handleMouseMove, { passive: true });
+    window.addEventListener('mouseleave', handleMouseLeave, { passive: true });
 
-    const nodeCount = Math.min(65, Math.floor((width * height) / 18000));
+    // Adaptive node count based on screen area to ensure 60fps
+    const nodeCount = Math.min(50, Math.floor((width * height) / 24000));
     const nodes: Array<{
       x: number;
       y: number;
@@ -50,17 +56,16 @@ export const NeuralBackground: React.FC = () => {
       nodes.push({
         x: Math.random() * width,
         y: Math.random() * height,
-        vx: (Math.random() - 0.5) * 0.65,
-        vy: (Math.random() - 0.5) * 0.65,
-        radius: Math.random() * 2 + 1,
-        alpha: Math.random() * 0.5 + 0.25,
+        vx: (Math.random() - 0.5) * 0.45,
+        vy: (Math.random() - 0.5) * 0.45,
+        radius: Math.random() * 1.8 + 0.8,
+        alpha: Math.random() * 0.4 + 0.2,
       });
     }
 
     const render = () => {
       ctx.clearRect(0, 0, width, height);
 
-      // Update and draw nodes
       for (let i = 0; i < nodes.length; i++) {
         const node = nodes[i];
         node.x += node.vx;
@@ -72,11 +77,11 @@ export const NeuralBackground: React.FC = () => {
         // Interaction with mouse
         const dx = mouse.x - node.x;
         const dy = mouse.y - node.y;
-        const dist = Math.sqrt(dx * dx + dy * dy);
+        const dist = Math.hypot(dx, dy);
         if (dist < mouse.radius) {
           const force = (mouse.radius - dist) / mouse.radius;
-          node.x -= (dx / dist) * force * 1.5;
-          node.y -= (dy / dist) * force * 1.5;
+          node.x -= (dx / dist) * force * 1.2;
+          node.y -= (dy / dist) * force * 1.2;
         }
 
         ctx.beginPath();
@@ -84,17 +89,16 @@ export const NeuralBackground: React.FC = () => {
         ctx.fillStyle = `rgba(168, 85, 247, ${node.alpha})`;
         ctx.fill();
 
-        // Connect nearby nodes
         for (let j = i + 1; j < nodes.length; j++) {
           const nodeB = nodes[j];
           const distB = Math.hypot(node.x - nodeB.x, node.y - nodeB.y);
-          if (distB < 115) {
+          if (distB < 120) {
             ctx.beginPath();
             ctx.moveTo(node.x, node.y);
             ctx.lineTo(nodeB.x, nodeB.y);
-            const edgeAlpha = (1 - distB / 115) * 0.22;
+            const edgeAlpha = (1 - distB / 120) * 0.18;
             ctx.strokeStyle = `rgba(147, 51, 234, ${edgeAlpha})`;
-            ctx.lineWidth = 0.8;
+            ctx.lineWidth = 0.75;
             ctx.stroke();
           }
         }
@@ -114,10 +118,26 @@ export const NeuralBackground: React.FC = () => {
   }, []);
 
   return (
-    <canvas
-      ref={canvasRef}
-      className="pointer-events-none fixed inset-0 z-0 opacity-40 dark:opacity-60"
-      aria-hidden="true"
-    />
+    <div className="pointer-events-none fixed inset-0 z-0 overflow-hidden">
+      {/* Linear Ambient Mesh Glow */}
+      <div 
+        aria-hidden="true"
+        className="absolute -top-[30%] left-1/2 -translate-x-1/2 h-[700px] w-[900px] rounded-full bg-gradient-to-b from-primary/15 via-purple-600/5 to-transparent blur-[120px] pointer-events-none"
+      />
+      <div 
+        aria-hidden="true"
+        className="absolute top-[45%] -right-[15%] h-[500px] w-[500px] rounded-full bg-accent/10 blur-[130px] pointer-events-none"
+      />
+      
+      {/* Subtle Grid Pattern */}
+      <div className="absolute inset-0 bg-grid-linear opacity-50 dark:opacity-40" />
+
+      {/* Synaptic Canvas */}
+      <canvas
+        ref={canvasRef}
+        className="absolute inset-0 h-full w-full opacity-60 dark:opacity-75"
+        aria-hidden="true"
+      />
+    </div>
   );
 };
