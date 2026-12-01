@@ -76,8 +76,8 @@ export const Contact: React.FC = () => {
                 <span className="text-[11px] font-mono font-semibold uppercase tracking-wider text-muted-foreground">
                   Primary Inbox
                 </span>
-                <div className="flex items-center justify-between gap-2">
-                  <span className="font-mono text-sm font-semibold text-primary break-all">
+                <div className="flex flex-wrap items-center justify-between gap-2.5">
+                  <span className="font-mono text-[13px] sm:text-sm font-semibold text-primary whitespace-nowrap">
                     {primaryEmail}
                   </span>
                   <button

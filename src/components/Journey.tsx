@@ -189,11 +189,11 @@ export const Journey: React.FC = () => {
                     </div>
 
                     <div className="glass-panel rounded-[1.75rem] p-6 sm:p-7 transition-all duration-300 hover:-translate-y-1 hover:border-primary/45">
-                      <div className="flex items-center justify-between gap-2">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
                         <span className="text-xs font-mono font-bold uppercase tracking-wider text-primary">
                           {item.period}
                         </span>
-                        <span className="rounded-full bg-elevated border border-border px-2.5 py-0.5 text-[10px] font-mono text-muted-foreground">
+                        <span className="shrink-0 whitespace-nowrap rounded-full bg-elevated border border-border px-2.5 py-0.5 text-[10px] font-mono text-muted-foreground">
                           {item.badge}
                         </span>
                       </div>

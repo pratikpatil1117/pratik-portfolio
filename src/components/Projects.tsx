@@ -90,14 +90,14 @@ const ProjectTiltCard: React.FC<{
 
         {/* Top Header */}
         <div style={{ transform: 'translateZ(25px)' }}>
-          <div className="flex items-center justify-between gap-2">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-primary/25 bg-primary/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-primary">
-              <Sparkles size={11} />
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <span className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-primary/25 bg-primary/10 px-3 py-1 text-[10px] font-semibold uppercase tracking-wider text-primary">
+              <Sparkles size={11} className="shrink-0" />
               {project.tag}
             </span>
 
             {project.metrics && (
-              <span className="font-mono text-[11px] font-semibold text-primary-hover bg-primary/10 border border-primary/25 px-2.5 py-0.5 rounded-full">
+              <span className="whitespace-nowrap font-mono text-[10px] font-semibold text-primary-hover bg-primary/10 border border-primary/25 px-2.5 py-0.5 rounded-full">
                 {project.metrics}
               </span>
             )}

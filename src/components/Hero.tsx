@@ -134,17 +134,17 @@ export const Hero: React.FC = () => {
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-            className="space-y-7 lg:col-span-7"
+            className="min-w-0 space-y-7 lg:col-span-7"
           >
             {/* Status Pill Badge (Apple / Linear style) */}
             <motion.div
               initial={{ opacity: 0, scale: 0.9 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ delay: 0.15, duration: 0.5 }}
-              className="inline-flex items-center gap-2 rounded-full border border-primary/25 bg-primary/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-primary shadow-sm"
+              className="inline-flex max-w-full items-center gap-2 rounded-full border border-primary/25 bg-primary/10 px-3.5 py-1.5 text-[11px] sm:px-4 sm:text-xs font-semibold uppercase tracking-wider text-primary shadow-sm"
             >
-              <span className="flex h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
-              <span>Available for Summer 2027 Internships</span>
+              <span className="h-2 w-2 shrink-0 rounded-full bg-emerald-400 animate-pulse" />
+              <span className="truncate">Available for Summer 2027 Internships</span>
             </motion.div>
 
             {/* Main Headline */}
@@ -157,10 +157,12 @@ export const Hero: React.FC = () => {
               </h1>
 
               {/* Dynamic Role Rotator */}
-              <div className="flex items-center gap-2 font-display text-xl font-semibold uppercase tracking-wide text-muted-foreground sm:text-2xl">
+              <div className="flex flex-wrap items-center gap-x-2 gap-y-1 font-display text-xl font-semibold uppercase tracking-wide text-muted-foreground sm:text-2xl">
                 <span>Engineering</span>
-                <span className="text-primary font-bold">{displayedText}</span>
-                <span className="inline-block h-6 w-0.5 bg-primary animate-pulse" />
+                <span className="inline-flex items-center gap-2">
+                  <span className="text-primary font-bold">{displayedText}</span>
+                  <span className="inline-block h-6 w-0.5 bg-primary animate-pulse" />
+                </span>
               </div>
             </div>
 
@@ -202,13 +204,13 @@ export const Hero: React.FC = () => {
             </div>
 
             {/* Social Pill Links */}
-            <div className="flex items-center gap-4 pt-2 text-xs text-muted-foreground">
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-2 pt-2 text-xs text-muted-foreground">
               <span className="font-semibold uppercase tracking-wider text-muted-foreground/60">Connect:</span>
               <a
                 href="https://github.com/pratikpatil1117"
                 target="_blank"
                 rel="noreferrer"
-                className="flex items-center gap-1.5 hover:text-primary transition-colors"
+                className="flex items-center gap-1.5 hover:text-primary transition-colors whitespace-nowrap"
               >
                 <GitHubIcon size={14} />
                 <span>GitHub</span>
@@ -218,7 +220,7 @@ export const Hero: React.FC = () => {
                 href="https://www.linkedin.com/in/pratik1117"
                 target="_blank"
                 rel="noreferrer"
-                className="flex items-center gap-1.5 hover:text-primary transition-colors"
+                className="flex items-center gap-1.5 hover:text-primary transition-colors whitespace-nowrap"
               >
                 <LinkedInIcon size={14} />
                 <span>LinkedIn</span>
@@ -226,7 +228,7 @@ export const Hero: React.FC = () => {
               <span className="opacity-30">·</span>
               <a
                 href="#contact"
-                className="flex items-center gap-1.5 hover:text-primary transition-colors"
+                className="flex items-center gap-1.5 hover:text-primary transition-colors whitespace-nowrap"
               >
                 <Mail size={14} />
                 <span>Direct Message</span>
@@ -239,7 +241,7 @@ export const Hero: React.FC = () => {
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ delay: 0.25, duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-            className="perspective-1000 lg:col-span-5"
+            className="perspective-1000 min-w-0 lg:col-span-5"
           >
             <div className="relative mx-auto max-w-sm">
               {/* Electric Orange Ambient Ray */}
