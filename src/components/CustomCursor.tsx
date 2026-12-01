@@ -64,19 +64,19 @@ export const CustomCursor: React.FC = () => {
 
   return (
     <>
-      {/* Ambient Cursor Spotlight (Linear / Vercel style) */}
+      {/* Ambient Cursor Spotlight */}
       <div
         ref={spotlightRef}
         aria-hidden="true"
-        className="pointer-events-none fixed top-0 left-0 z-30 h-[500px] w-[500px] rounded-full bg-gradient-to-r from-primary/10 via-purple-500/5 to-transparent blur-[80px] transition-opacity duration-300 opacity-60 dark:opacity-80"
+        className="pointer-events-none fixed top-0 left-0 z-30 h-[500px] w-[500px] rounded-full bg-gradient-to-r from-primary/10 via-primary-hover/5 to-transparent blur-[80px] transition-opacity duration-300 opacity-60 dark:opacity-75"
       />
 
       {/* Primary Dot */}
       <div
         ref={cursorRef}
         aria-hidden="true"
-        className={`pointer-events-none fixed top-0 left-0 z-50 -ml-1.5 -mt-1.5 h-3 w-3 rounded-full bg-primary transition-transform duration-75 ${
-          isHovered ? 'scale-150 bg-accent' : 'scale-100'
+        className={`pointer-events-none fixed top-0 left-0 z-50 -ml-1.5 -mt-1.5 h-3 w-3 rounded-full bg-primary transition-transform duration-150 ${
+          isHovered ? 'scale-150 bg-primary-hover' : 'scale-100'
         }`}
       />
 
@@ -84,9 +84,9 @@ export const CustomCursor: React.FC = () => {
       <div
         ref={followerRef}
         aria-hidden="true"
-        className={`pointer-events-none fixed top-0 left-0 z-50 -ml-5 -mt-5 h-10 w-10 rounded-full border border-primary/30 transition-all duration-200 ease-out ${
+        className={`pointer-events-none fixed top-0 left-0 z-50 -ml-5 -mt-5 h-10 w-10 rounded-full border border-primary/35 transition-all duration-200 ease-out ${
           isHovered
-            ? 'scale-150 border-accent/60 bg-accent/5 backdrop-blur-[1px]'
+            ? 'scale-150 border-primary-hover/60 bg-primary/10 backdrop-blur-[1px]'
             : 'scale-100'
         }`}
       />

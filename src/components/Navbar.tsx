@@ -68,12 +68,12 @@ export const Navbar: React.FC<NavbarProps> = ({ isDark, toggleTheme }) => {
         {/* Brand Logo */}
         <a
           href="#top"
-          className="group flex items-center gap-2 font-display text-2xl sm:text-3xl tracking-wider text-foreground"
+          className="group flex items-center gap-2 font-display text-2xl sm:text-3xl tracking-tight text-foreground"
         >
-          <span className="bg-gradient-to-r from-primary to-purple-400 bg-clip-text text-transparent font-bold">
+          <span className="bg-gradient-to-r from-primary to-primary-hover bg-clip-text text-transparent font-bold">
             PK
           </span>
-          <span className="h-1.5 w-1.5 rounded-full bg-accent animate-ping" />
+          <span className="h-1.5 w-1.5 rounded-full bg-primary animate-ping" />
         </a>
 
         {/* Desktop Navigation Links */}
@@ -84,16 +84,16 @@ export const Navbar: React.FC<NavbarProps> = ({ isDark, toggleTheme }) => {
               <a
                 key={link.id}
                 href={link.href}
-                className="relative px-3.5 py-1.5 text-xs font-medium transition-colors hover:text-foreground text-muted-foreground"
+                className="relative px-3.5 py-1.5 text-xs font-medium transition-colors duration-200 hover:text-foreground text-muted-foreground"
               >
                 {isActive && (
                   <motion.div
                     layoutId="activeDockPill"
-                    className="absolute inset-0 rounded-full bg-primary/10 border border-primary/20 dark:bg-white/10 dark:border-white/10"
+                    className="absolute inset-0 rounded-full bg-primary/15 border border-primary/30"
                     transition={{ type: 'spring', stiffness: 380, damping: 30 }}
                   />
                 )}
-                <span className={`relative z-10 ${isActive ? 'text-foreground font-semibold' : ''}`}>
+                <span className={`relative z-10 ${isActive ? 'text-primary font-semibold' : ''}`}>
                   {link.label}
                 </span>
               </a>
@@ -108,10 +108,10 @@ export const Navbar: React.FC<NavbarProps> = ({ isDark, toggleTheme }) => {
             href="/Pratik-Khupse-Resume.pdf"
             target="_blank"
             rel="noopener noreferrer"
-            className="hidden sm:inline-flex items-center gap-1.5 rounded-full border border-primary/30 bg-primary/10 px-3.5 py-1.5 text-xs font-semibold text-primary transition-all duration-200 hover:bg-primary hover:text-primary-foreground hover:scale-105 active:scale-95"
+            className="hidden sm:inline-flex items-center gap-1.5 rounded-full border border-primary/35 bg-primary/10 px-3.5 py-1.5 text-xs font-semibold text-primary transition-all duration-200 hover:bg-primary hover:text-primary-foreground active:bg-primary-pressed hover:scale-105 active:scale-95"
           >
             <FileText size={13} />
-            <span>Résumé</span>
+            <span>Resume</span>
           </a>
 
           {/* Theme Switcher Button */}
@@ -174,10 +174,10 @@ export const Navbar: React.FC<NavbarProps> = ({ isDark, toggleTheme }) => {
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => setMobileMenuOpen(false)}
-                className="flex w-full items-center justify-center gap-2 rounded-xl bg-primary py-3 text-sm font-semibold text-primary-foreground"
+                className="flex w-full items-center justify-center gap-2 rounded-xl bg-primary py-3 text-sm font-semibold text-primary-foreground transition-colors duration-200 hover:bg-primary-hover active:bg-primary-pressed"
               >
                 <FileText size={16} />
-                <span>Download Résumé</span>
+                <span>Download Resume</span>
               </a>
             </div>
           </motion.div>

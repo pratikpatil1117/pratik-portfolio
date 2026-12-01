@@ -8,7 +8,7 @@ export const PlaygroundSection: React.FC = () => {
   const [activeTab, setActiveTab] = useState<'aiml' | 'patterns'>('aiml');
 
   return (
-    <section id="playground" className="relative py-28 overflow-hidden bg-card/5">
+    <section id="playground" className="relative py-28 overflow-hidden bg-surface/60 border-y border-border/50">
       <div className="mx-auto max-w-6xl px-6">
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <div className="space-y-3">
@@ -16,7 +16,7 @@ export const PlaygroundSection: React.FC = () => {
               <Cpu size={13} />
               Interactive Laboratories
             </div>
-            <h2 className="font-display text-5xl font-bold tracking-tight sm:text-6xl text-foreground">
+            <h2 className="font-display text-4xl font-bold tracking-tight sm:text-5xl text-foreground">
               ALGORITHM PLAYGROUND
             </h2>
             <p className="max-w-xl text-sm sm:text-base text-muted-foreground">
@@ -25,17 +25,17 @@ export const PlaygroundSection: React.FC = () => {
           </div>
 
           {/* Tab Selector with Framer Motion spring pill */}
-          <div className="flex rounded-full border border-border bg-card/60 p-1.5 backdrop-blur-md self-start md:self-auto">
+          <div className="flex rounded-full border border-border bg-card p-1.5 backdrop-blur-md self-start md:self-auto">
             <button
               onClick={() => setActiveTab('aiml')}
-              className={`relative flex items-center gap-2 rounded-full px-5 py-2.5 text-xs font-bold transition-colors ${
+              className={`relative flex items-center gap-2 rounded-full px-5 py-2.5 text-xs font-bold transition-colors duration-200 ${
                 activeTab === 'aiml' ? 'text-primary-foreground' : 'text-muted-foreground hover:text-foreground'
               }`}
             >
               {activeTab === 'aiml' && (
                 <motion.div
                   layoutId="playgroundTabPill"
-                  className="absolute inset-0 rounded-full bg-primary shadow-md"
+                  className="absolute inset-0 rounded-full bg-primary shadow-md shadow-primary/20"
                   transition={{ type: 'spring', stiffness: 350, damping: 28 }}
                 />
               )}
@@ -45,14 +45,14 @@ export const PlaygroundSection: React.FC = () => {
 
             <button
               onClick={() => setActiveTab('patterns')}
-              className={`relative flex items-center gap-2 rounded-full px-5 py-2.5 text-xs font-bold transition-colors ${
+              className={`relative flex items-center gap-2 rounded-full px-5 py-2.5 text-xs font-bold transition-colors duration-200 ${
                 activeTab === 'patterns' ? 'text-primary-foreground' : 'text-muted-foreground hover:text-foreground'
               }`}
             >
               {activeTab === 'patterns' && (
                 <motion.div
                   layoutId="playgroundTabPill"
-                  className="absolute inset-0 rounded-full bg-primary shadow-md"
+                  className="absolute inset-0 rounded-full bg-primary shadow-md shadow-primary/20"
                   transition={{ type: 'spring', stiffness: 350, damping: 28 }}
                 />
               )}

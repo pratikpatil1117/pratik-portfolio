@@ -79,15 +79,15 @@ export const GitHubActivity: React.FC = () => {
   }, []);
 
   return (
-    <section className="relative py-20 bg-card/10">
+    <section className="relative py-24 border-b border-border/50">
       <div className="mx-auto max-w-6xl px-6">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div className="space-y-2">
-            <div className="inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-primary">
+            <div className="inline-flex items-center gap-2 rounded-full border border-primary/25 bg-primary/10 px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-primary">
               <GitHubIcon size={13} />
               Open Source
             </div>
-            <h2 className="font-display text-4xl font-bold tracking-tight sm:text-5xl">
+            <h2 className="font-display text-4xl font-bold tracking-tight sm:text-5xl text-foreground">
               GITHUB ACTIVITY
             </h2>
             <p className="text-sm text-muted-foreground">
@@ -107,7 +107,7 @@ export const GitHubActivity: React.FC = () => {
             href={`https://github.com/${username}`}
             target="_blank"
             rel="noreferrer"
-            className="self-start sm:self-auto flex items-center gap-2 rounded-full border border-border bg-card px-5 py-2.5 text-xs font-bold text-foreground transition-all hover:border-primary hover:text-primary"
+            className="self-start sm:self-auto flex items-center gap-2 rounded-full border border-border bg-card px-5 py-2.5 text-xs font-bold text-foreground transition-all duration-200 hover:border-primary/60 hover:text-primary"
           >
             <GitHubIcon size={15} />
             <span>Follow on GitHub</span>
@@ -119,7 +119,7 @@ export const GitHubActivity: React.FC = () => {
         <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3">
           {loading ? (
             [1, 2, 3].map((i) => (
-              <div key={i} className="glass-card h-48 rounded-2xl animate-pulse" />
+              <div key={i} className="glass-panel h-48 rounded-2xl animate-pulse" />
             ))
           ) : (
             repos.map((repo) => (
@@ -128,14 +128,14 @@ export const GitHubActivity: React.FC = () => {
                 href={repo.html_url}
                 target="_blank"
                 rel="noreferrer"
-                className="glass-card group flex flex-col justify-between rounded-2xl p-6 transition-all hover:-translate-y-1.5 hover:border-primary/50"
+                className="glass-panel group flex h-full flex-col justify-between rounded-2xl p-6 transition-all duration-300 hover:-translate-y-1.5 hover:border-primary/50"
               >
                 <div>
-                  <div className="flex items-start justify-between">
-                    <p className="font-display text-2xl tracking-wide text-primary group-hover:underline">
+                  <div className="flex items-start justify-between gap-2">
+                    <p className="font-display text-xl font-bold tracking-tight text-primary group-hover:text-primary-hover transition-colors">
                       {repo.name}
                     </p>
-                    <ExternalLink size={14} className="text-muted-foreground group-hover:text-primary transition-colors" />
+                    <ExternalLink size={14} className="shrink-0 text-muted-foreground group-hover:text-primary transition-colors duration-200" />
                   </div>
 
                   <p className="mt-3 text-xs leading-relaxed text-muted-foreground line-clamp-3">
@@ -143,7 +143,7 @@ export const GitHubActivity: React.FC = () => {
                   </p>
                 </div>
 
-                <div className="mt-6 flex items-center justify-between border-t border-border/50 pt-4 text-xs text-muted-foreground">
+                <div className="mt-6 flex items-center justify-between border-t border-border pt-4 text-xs text-muted-foreground">
                   <span className="flex items-center gap-1.5 font-medium text-foreground">
                     <span className="h-2 w-2 rounded-full bg-primary" />
                     {repo.language}
@@ -151,7 +151,7 @@ export const GitHubActivity: React.FC = () => {
 
                   <div className="flex items-center gap-3">
                     <span className="flex items-center gap-1">
-                      <Star size={13} className="text-amber-400" />
+                      <Star size={13} className="text-primary" />
                       {repo.stargazers_count}
                     </span>
                     <span className="flex items-center gap-1">

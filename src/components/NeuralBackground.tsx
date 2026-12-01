@@ -86,7 +86,7 @@ export const NeuralBackground: React.FC = () => {
 
         ctx.beginPath();
         ctx.arc(node.x, node.y, node.radius, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(168, 85, 247, ${node.alpha})`;
+        ctx.fillStyle = `rgba(255, 107, 53, ${node.alpha})`;
         ctx.fill();
 
         for (let j = i + 1; j < nodes.length; j++) {
@@ -96,8 +96,8 @@ export const NeuralBackground: React.FC = () => {
             ctx.beginPath();
             ctx.moveTo(node.x, node.y);
             ctx.lineTo(nodeB.x, nodeB.y);
-            const edgeAlpha = (1 - distB / 120) * 0.18;
-            ctx.strokeStyle = `rgba(147, 51, 234, ${edgeAlpha})`;
+            const edgeAlpha = (1 - distB / 120) * 0.16;
+            ctx.strokeStyle = `rgba(255, 133, 87, ${edgeAlpha})`;
             ctx.lineWidth = 0.75;
             ctx.stroke();
           }
@@ -119,14 +119,14 @@ export const NeuralBackground: React.FC = () => {
 
   return (
     <div className="pointer-events-none fixed inset-0 z-0 overflow-hidden">
-      {/* Linear Ambient Mesh Glow */}
+      {/* Midnight Obsidian + Electric Orange Ambient Mesh Glow */}
       <div 
         aria-hidden="true"
-        className="absolute -top-[30%] left-1/2 -translate-x-1/2 h-[700px] w-[900px] rounded-full bg-gradient-to-b from-primary/15 via-purple-600/5 to-transparent blur-[120px] pointer-events-none"
+        className="absolute -top-[30%] left-1/2 -translate-x-1/2 h-[700px] w-[900px] rounded-full bg-gradient-to-b from-primary/14 via-primary-hover/5 to-transparent blur-[120px] pointer-events-none"
       />
       <div 
         aria-hidden="true"
-        className="absolute top-[45%] -right-[15%] h-[500px] w-[500px] rounded-full bg-accent/10 blur-[130px] pointer-events-none"
+        className="absolute top-[45%] -right-[15%] h-[500px] w-[500px] rounded-full bg-primary/8 blur-[130px] pointer-events-none"
       />
       
       {/* Subtle Grid Pattern */}

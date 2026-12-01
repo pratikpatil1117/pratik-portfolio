@@ -106,7 +106,7 @@ export const Journey: React.FC = () => {
             <BookOpen size={13} />
             Academic Narrative
           </div>
-          <h2 className="font-display text-5xl font-bold tracking-tight sm:text-6xl text-foreground">
+          <h2 className="font-display text-4xl font-bold tracking-tight sm:text-5xl text-foreground">
             MY JOURNEY
           </h2>
           <p className="max-w-xl text-sm sm:text-base text-muted-foreground">
@@ -121,9 +121,9 @@ export const Journey: React.FC = () => {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5 }}
-            className="glass-panel group rounded-[2rem] p-7 text-center hover:-translate-y-1 transition-transform"
+            className="glass-panel group rounded-[2rem] p-7 text-center hover:-translate-y-1 transition-transform duration-300"
           >
-            <p className="font-display text-6xl sm:text-7xl font-bold text-primary">
+            <p className="font-display text-5xl sm:text-6xl font-bold text-primary">
               <AnimatedCounter target={14} suffix="+" />
             </p>
             <p className="mt-2 text-xs font-mono font-semibold uppercase tracking-wider text-muted-foreground">
@@ -136,9 +136,9 @@ export const Journey: React.FC = () => {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: 0.1 }}
-            className="glass-panel group rounded-[2rem] p-7 text-center hover:-translate-y-1 transition-transform"
+            className="glass-panel group rounded-[2rem] p-7 text-center hover:-translate-y-1 transition-transform duration-300"
           >
-            <p className="font-display text-6xl sm:text-7xl font-bold text-accent">
+            <p className="font-display text-5xl sm:text-6xl font-bold text-primary-hover">
               <AnimatedCounter target={5} suffix="+" />
             </p>
             <p className="mt-2 text-xs font-mono font-semibold uppercase tracking-wider text-muted-foreground">
@@ -151,9 +151,9 @@ export const Journey: React.FC = () => {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: 0.2 }}
-            className="glass-panel group rounded-[2rem] p-7 text-center hover:-translate-y-1 transition-transform"
+            className="glass-panel group rounded-[2rem] p-7 text-center hover:-translate-y-1 transition-transform duration-300"
           >
-            <p className="font-display text-6xl sm:text-7xl font-bold text-foreground">
+            <p className="font-display text-5xl sm:text-6xl font-bold text-foreground">
               <AnimatedCounter target={3} suffix="" />
             </p>
             <p className="mt-2 text-xs font-mono font-semibold uppercase tracking-wider text-muted-foreground">
@@ -166,12 +166,12 @@ export const Journey: React.FC = () => {
         <div className="mt-16 grid gap-10 lg:grid-cols-12">
           {/* Left: Chronological Path */}
           <div className="space-y-8 lg:col-span-7">
-            <h3 className="font-display text-3xl tracking-wide text-foreground flex items-center gap-2.5">
+            <h3 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-foreground flex items-center gap-2.5">
               <Calendar size={22} className="text-primary" />
               Chronological Timeline
             </h3>
 
-            <div className="relative border-l-2 border-border/80 pl-6 sm:pl-8 space-y-10">
+            <div className="relative border-l-2 border-border pl-6 sm:pl-8 space-y-10">
               {timeline.map((item, idx) => {
                 const Icon = item.icon;
                 return (
@@ -183,22 +183,22 @@ export const Journey: React.FC = () => {
                     transition={{ duration: 0.5, delay: idx * 0.1 }}
                     className="relative group"
                   >
-                    {/* Glowing Bullet */}
-                    <div className="absolute -left-[35px] sm:-left-[43px] top-1.5 flex h-9 w-9 items-center justify-center rounded-full border border-primary/40 bg-card text-primary shadow-md transition-transform group-hover:scale-110">
+                    {/* Glowing Bullet centered cleanly on border-l-2 */}
+                    <div className="absolute -left-[43px] sm:-left-[51px] top-1.5 flex h-9 w-9 items-center justify-center rounded-full border border-primary/40 bg-card text-primary shadow-md transition-transform duration-200 group-hover:scale-110">
                       <Icon size={15} />
                     </div>
 
-                    <div className="glass-panel rounded-[1.75rem] p-6 sm:p-7 transition-all duration-300 hover:-translate-y-1 hover:border-primary/40">
-                      <div className="flex items-center justify-between">
+                    <div className="glass-panel rounded-[1.75rem] p-6 sm:p-7 transition-all duration-300 hover:-translate-y-1 hover:border-primary/45">
+                      <div className="flex items-center justify-between gap-2">
                         <span className="text-xs font-mono font-bold uppercase tracking-wider text-primary">
                           {item.period}
                         </span>
-                        <span className="rounded-full bg-secondary px-2.5 py-0.5 text-[10px] font-mono text-muted-foreground">
+                        <span className="rounded-full bg-elevated border border-border px-2.5 py-0.5 text-[10px] font-mono text-muted-foreground">
                           {item.badge}
                         </span>
                       </div>
 
-                      <h4 className="mt-2 font-display text-2xl sm:text-3xl tracking-wide text-foreground">
+                      <h4 className="mt-2 font-display text-xl sm:text-2xl font-bold tracking-tight text-foreground">
                         {item.title}
                       </h4>
 
@@ -214,7 +214,7 @@ export const Journey: React.FC = () => {
 
           {/* Right: Formal Education Summary */}
           <div className="space-y-6 lg:col-span-5">
-            <h3 className="font-display text-3xl tracking-wide text-foreground flex items-center gap-2.5">
+            <h3 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-foreground flex items-center gap-2.5">
               <GraduationCap size={24} className="text-primary" />
               Education Records
             </h3>
@@ -231,18 +231,18 @@ export const Journey: React.FC = () => {
                     card.highlight ? 'border-primary/40 shadow-xl shadow-primary/5' : ''
                   }`}
                 >
-                  <div className="flex items-center justify-between">
+                  <div className="flex items-center justify-between gap-2">
                     <span className="text-xs font-mono font-semibold uppercase tracking-wider text-primary">
                       {card.label}
                     </span>
                     {card.highlight && (
-                      <span className="flex items-center gap-1 rounded-full bg-primary/10 px-2.5 py-0.5 text-[10px] font-semibold text-primary">
+                      <span className="flex items-center gap-1 rounded-full bg-primary/15 border border-primary/25 px-2.5 py-0.5 text-[10px] font-semibold text-primary">
                         <Sparkles size={10} /> Active Campus
                       </span>
                     )}
                   </div>
 
-                  <h4 className="mt-2 font-display text-2xl tracking-wide text-foreground">
+                  <h4 className="mt-2 font-display text-xl sm:text-2xl font-bold tracking-tight text-foreground">
                     {card.degree}
                   </h4>
 
@@ -250,9 +250,9 @@ export const Journey: React.FC = () => {
                     {card.institute}
                   </p>
 
-                  <div className="mt-4 flex items-center justify-between border-t border-border/50 pt-3 text-xs">
+                  <div className="mt-4 flex items-center justify-between gap-2 border-t border-border pt-3 text-xs">
                     <span className="font-semibold text-primary">{card.location}</span>
-                    <span className="font-mono text-muted-foreground text-[11px]">{card.status}</span>
+                    <span className="font-mono text-muted-subtle text-[11px]">{card.status}</span>
                   </div>
                 </motion.div>
               ))}

@@ -41,17 +41,17 @@ export const LearningJournal: React.FC = () => {
   ];
 
   return (
-    <section className="relative py-24 bg-card/10">
+    <section className="relative py-28 border-b border-border/50">
       <div className="mx-auto max-w-6xl px-6">
         <div className="space-y-3">
-          <div className="inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-primary">
+          <div className="inline-flex items-center gap-2 rounded-full border border-primary/25 bg-primary/10 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-wider text-primary">
             <BookOpen size={13} />
             Engineering Journal
           </div>
-          <h2 className="font-display text-5xl font-bold tracking-tight sm:text-6xl">
+          <h2 className="font-display text-4xl font-bold tracking-tight sm:text-5xl text-foreground">
             LEARNING JOURNAL
           </h2>
-          <p className="max-w-xl text-muted-foreground">
+          <p className="max-w-xl text-sm sm:text-base text-muted-foreground">
             Short reflections on coursework, technical hurdles, and algorithmic insights as a first-year undergraduate.
           </p>
         </div>
@@ -65,20 +65,23 @@ export const LearningJournal: React.FC = () => {
               role="button"
               tabIndex={0}
               onKeyDown={(e) => {
-                if (e.key === 'Enter') setActiveArticle(item);
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault();
+                  setActiveArticle(item);
+                }
               }}
-              className="glass-card group flex flex-col justify-between rounded-2xl p-7 text-left cursor-pointer hover:-translate-y-1.5 transition-all"
+              className="glass-panel group flex h-full flex-col justify-between rounded-[1.75rem] p-7 text-left cursor-pointer hover:-translate-y-1.5 transition-all duration-300"
             >
               <div>
                 <div className="flex items-center justify-between text-xs font-semibold text-primary">
                   <span className="uppercase tracking-wider">{item.tag}</span>
-                  <span className="flex items-center gap-1 text-muted-foreground">
+                  <span className="flex items-center gap-1 text-muted-subtle font-mono">
                     <Clock size={12} />
                     {item.readTime}
                   </span>
                 </div>
 
-                <h3 className="mt-3 font-display text-3xl tracking-wide text-foreground group-hover:text-primary transition-colors">
+                <h3 className="mt-3 font-display text-2xl sm:text-3xl font-bold tracking-tight text-foreground group-hover:text-primary transition-colors duration-200">
                   {item.title}
                 </h3>
 
@@ -89,7 +92,7 @@ export const LearningJournal: React.FC = () => {
 
               <div className="mt-6 flex items-center gap-1.5 text-xs font-bold text-primary">
                 <span>Read Reflection</span>
-                <ArrowRight size={13} className="transition-transform group-hover:translate-x-1" />
+                <ArrowRight size={13} className="transition-transform duration-200 group-hover:translate-x-1" />
               </div>
             </div>
           ))}
@@ -98,25 +101,29 @@ export const LearningJournal: React.FC = () => {
         {/* Article Reader Modal */}
         {activeArticle && (
           <div
-            className="glass-nav fixed inset-0 z-[70] flex items-center justify-center p-4"
+            className="fixed inset-0 z-[70] flex items-center justify-center bg-black/75 backdrop-blur-md p-4"
             onClick={() => setActiveArticle(null)}
+            role="dialog"
+            aria-modal="true"
+            aria-label={activeArticle.title}
           >
             <div
-              className="glass-card max-h-[85vh] w-full max-w-xl overflow-y-auto rounded-3xl p-6 sm:p-8 relative shadow-2xl"
+              className="glass-dock max-h-[85vh] w-full max-w-xl overflow-y-auto rounded-3xl p-6 sm:p-8 relative shadow-2xl"
               onClick={(e) => e.stopPropagation()}
             >
-              <div className="flex items-start justify-between border-b border-border/60 pb-4">
+              <div className="flex items-start justify-between gap-4 border-b border-border pb-4">
                 <div>
                   <span className="text-xs font-bold uppercase tracking-wider text-primary">
                     {activeArticle.tag}
                   </span>
-                  <h3 className="mt-1 font-display text-3xl text-foreground">
+                  <h3 className="mt-1 font-display text-2xl sm:text-3xl font-bold tracking-tight text-foreground">
                     {activeArticle.title}
                   </h3>
                 </div>
                 <button
                   onClick={() => setActiveArticle(null)}
-                  className="rounded-full border border-border bg-card/60 p-2 text-foreground hover:bg-card hover:text-primary"
+                  aria-label="Close reflection modal"
+                  className="rounded-full border border-border bg-elevated p-2 text-foreground hover:border-primary/60 hover:text-primary transition-colors duration-200"
                 >
                   <X size={18} />
                 </button>
@@ -128,10 +135,10 @@ export const LearningJournal: React.FC = () => {
                 ))}
               </div>
 
-              <div className="mt-8 border-t border-border/60 pt-4 flex justify-end">
+              <div className="mt-8 border-t border-border pt-4 flex justify-end">
                 <button
                   onClick={() => setActiveArticle(null)}
-                  className="rounded-full bg-primary px-5 py-2 text-xs font-bold text-primary-foreground hover:bg-primary/90"
+                  className="rounded-full bg-primary px-5 py-2 text-xs font-bold text-primary-foreground hover:bg-primary-hover active:bg-primary-pressed transition-colors duration-200"
                 >
                   Done Reading
                 </button>

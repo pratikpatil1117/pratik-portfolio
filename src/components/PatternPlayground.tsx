@@ -78,10 +78,10 @@ export const PatternPlayground: React.FC = () => {
   };
 
   return (
-    <div className="glass-card rounded-3xl p-6 sm:p-8 space-y-6">
-      <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between border-b border-border/60 pb-5">
+    <div className="glass-panel rounded-3xl p-6 sm:p-8 space-y-6">
+      <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between border-b border-border pb-5">
         <div>
-          <div className="flex items-center gap-2 text-primary font-display text-2xl tracking-wide">
+          <div className="flex items-center gap-2 text-primary font-display text-2xl font-bold tracking-tight">
             <Terminal size={20} />
             <span>C++ Pattern Generator Toy</span>
           </div>
@@ -92,9 +92,9 @@ export const PatternPlayground: React.FC = () => {
 
         <button
           onClick={handleCopy}
-          className="inline-flex items-center gap-1.5 self-start rounded-full border border-border bg-card px-3.5 py-1.5 text-xs font-semibold text-foreground transition-all hover:border-primary hover:text-primary"
+          className="inline-flex items-center gap-1.5 self-start rounded-full border border-border bg-elevated px-3.5 py-1.5 text-xs font-semibold text-foreground transition-all duration-200 hover:border-primary/60 hover:text-primary"
         >
-          {copied ? <Check size={14} className="text-emerald-400" /> : <Copy size={14} />}
+          {copied ? <Check size={14} className="text-primary" /> : <Copy size={14} />}
           <span>{copied ? 'Copied!' : 'Copy Output'}</span>
         </button>
       </div>
@@ -109,7 +109,7 @@ export const PatternPlayground: React.FC = () => {
           <select
             value={patternType}
             onChange={(e) => setPatternType(e.target.value as any)}
-            className="w-full rounded-xl border border-border bg-card px-3.5 py-2.5 text-sm font-medium text-foreground outline-none transition-colors focus:border-primary"
+            className="w-full rounded-xl border border-border bg-surface px-3.5 py-2.5 text-sm font-medium text-foreground outline-none transition-colors duration-200 focus:border-primary"
           >
             <option value="pyramid">Pyramid</option>
             <option value="steps">Steps (Half Pyramid)</option>
@@ -146,14 +146,14 @@ export const PatternPlayground: React.FC = () => {
               maxLength={2}
               value={char}
               onChange={(e) => setChar(e.target.value)}
-              className="w-full rounded-xl border border-border bg-card px-3.5 py-2.5 text-center text-sm font-bold text-primary outline-none transition-colors focus:border-primary"
+              className="w-full rounded-xl border border-border bg-surface px-3.5 py-2.5 text-center text-sm font-bold text-primary outline-none transition-colors duration-200 focus:border-primary"
               placeholder="*"
             />
             {['*', '#', '0', '▲'].map((quickChar) => (
               <button
                 key={quickChar}
                 onClick={() => setChar(quickChar)}
-                className="rounded-xl border border-border bg-card/50 px-3 py-2 text-xs font-mono font-bold hover:border-primary hover:text-primary"
+                className="rounded-xl border border-border bg-elevated px-3 py-2 text-xs font-mono font-bold hover:border-primary/60 hover:text-primary transition-colors duration-200"
               >
                 {quickChar}
               </button>
@@ -164,7 +164,7 @@ export const PatternPlayground: React.FC = () => {
 
       {/* Terminal Screen Output */}
       <div className="relative">
-        <div className="terminal-screen rounded-2xl p-6 overflow-x-auto min-h-[160px] flex items-center justify-center font-mono text-sm leading-relaxed text-accent">
+        <div className="terminal-screen rounded-2xl p-6 overflow-x-auto min-h-[160px] flex items-center justify-center font-mono text-sm leading-relaxed text-primary">
           <pre className="text-center font-bold">{generatedPattern}</pre>
         </div>
       </div>

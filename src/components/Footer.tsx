@@ -37,12 +37,12 @@ export const Footer: React.FC = () => {
   };
 
   return (
-    <footer className="relative border-t border-border/70 bg-card/25 py-14 overflow-hidden">
+    <footer className="relative border-t border-border bg-surface py-14 overflow-hidden">
       <div className="mx-auto max-w-6xl px-6">
         <div className="flex flex-col gap-8 md:flex-row md:items-center md:justify-between">
           {/* Brand & Academic Info */}
           <div className="space-y-1.5">
-            <p className="font-display text-3xl tracking-wider text-foreground">
+            <p className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-foreground">
               PRATIK KHUPSE
             </p>
             <p className="text-xs text-muted-foreground">
@@ -50,14 +50,14 @@ export const Footer: React.FC = () => {
             </p>
           </div>
 
-          {/* System Status & Local Time (Vercel / Linear Style) */}
-          <div className="flex flex-wrap items-center gap-4 text-xs font-mono">
-            <div className="flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3.5 py-1 text-emerald-400">
+          {/* System Status & Local Time */}
+          <div className="flex flex-wrap items-center gap-3 text-xs font-mono">
+            <div className="flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3.5 py-1.5 text-emerald-400">
               <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
               <span>All Systems Operational</span>
             </div>
 
-            <div className="rounded-full border border-border/80 bg-card/60 px-3.5 py-1 text-muted-foreground">
+            <div className="rounded-full border border-border bg-card px-3.5 py-1.5 text-muted-foreground">
               <span>IST (Pune): </span>
               <span className="text-foreground font-semibold">{currentTime || '11:45 PM'}</span>
             </div>
@@ -65,15 +65,15 @@ export const Footer: React.FC = () => {
         </div>
 
         {/* Divider */}
-        <div className="mt-8 border-t border-border/50 pt-8 flex flex-col items-center justify-between gap-4 text-xs text-muted-foreground sm:flex-row">
-          <p>© {new Date().getFullYear()} Pratik Khupse. Designed with Apple × Vercel aesthetic.</p>
+        <div className="mt-8 border-t border-border pt-8 flex flex-col items-center justify-between gap-4 text-xs text-muted-subtle sm:flex-row">
+          <p>© {new Date().getFullYear()} Pratik Khupse. Midnight Obsidian × Electric Orange Edition.</p>
 
-          <div className="flex items-center gap-5">
+          <div className="flex items-center gap-5 text-muted-foreground">
             <a
               href="https://github.com/pratikpatil1117"
               target="_blank"
               rel="noreferrer"
-              className="hover:text-primary transition-colors flex items-center gap-1.5"
+              className="hover:text-primary transition-colors duration-200 flex items-center gap-1.5"
             >
               <GitHubIcon size={14} />
               <span>GitHub</span>
@@ -82,14 +82,14 @@ export const Footer: React.FC = () => {
               href="https://www.linkedin.com/in/pratik1117"
               target="_blank"
               rel="noreferrer"
-              className="hover:text-primary transition-colors flex items-center gap-1.5"
+              className="hover:text-primary transition-colors duration-200 flex items-center gap-1.5"
             >
               <LinkedInIcon size={14} />
               <span>LinkedIn</span>
             </a>
             <a
               href="mailto:pratikkhupse07@gmail.com"
-              className="hover:text-primary transition-colors"
+              className="hover:text-primary transition-colors duration-200"
             >
               Email
             </a>
@@ -102,7 +102,7 @@ export const Footer: React.FC = () => {
         <button
           onClick={scrollToTop}
           aria-label="Back to top"
-          className="fixed bottom-6 right-6 z-40 flex h-11 w-11 items-center justify-center rounded-full border border-primary/40 bg-card/90 text-primary shadow-2xl backdrop-blur-md transition-all hover:bg-primary hover:text-white hover:scale-110 active:scale-95"
+          className="fixed bottom-6 right-6 z-40 flex h-11 w-11 items-center justify-center rounded-full border border-primary/45 bg-card text-primary shadow-2xl backdrop-blur-md transition-all duration-200 hover:bg-primary hover:text-primary-foreground active:bg-primary-pressed hover:scale-110 active:scale-95"
         >
           <ArrowUp size={18} />
         </button>

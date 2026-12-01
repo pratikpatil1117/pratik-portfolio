@@ -149,15 +149,15 @@ export const Hero: React.FC = () => {
 
             {/* Main Headline */}
             <div className="space-y-3">
-              <h1 className="font-display text-7xl font-extrabold tracking-tight sm:text-8xl lg:text-9xl text-foreground">
+              <h1 className="font-display text-5xl font-bold tracking-tight sm:text-7xl lg:text-[5.25rem] leading-[1.02] text-foreground">
                 PRATIK{' '}
-                <span className="bg-gradient-to-r from-primary via-purple-400 to-accent bg-clip-text text-transparent">
+                <span className="bg-gradient-to-r from-primary via-primary-hover to-[#FFB088] bg-clip-text text-transparent">
                   KHUPSE
                 </span>
               </h1>
 
               {/* Dynamic Role Rotator */}
-              <div className="flex items-center gap-2 font-display text-2xl uppercase tracking-wider text-muted-foreground sm:text-3xl">
+              <div className="flex items-center gap-2 font-display text-xl font-semibold uppercase tracking-wide text-muted-foreground sm:text-2xl">
                 <span>Engineering</span>
                 <span className="text-primary font-bold">{displayedText}</span>
                 <span className="inline-block h-6 w-0.5 bg-primary animate-pulse" />
@@ -175,7 +175,7 @@ export const Hero: React.FC = () => {
             <div className="flex flex-wrap items-center gap-3 pt-2">
               <MagneticButton
                 href="#projects"
-                className="flex items-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground shadow-lg shadow-primary/25 hover:bg-primary/90 transition-colors"
+                className="flex items-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground shadow-lg shadow-primary/25 hover:bg-primary-hover active:bg-primary-pressed transition-colors duration-200"
               >
                 <span>Explore Projects</span>
                 <ArrowUpRight size={16} />
@@ -185,18 +185,18 @@ export const Hero: React.FC = () => {
                 href="/Pratik-Khupse-Resume.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-2 rounded-full border border-border bg-card/60 px-5 py-3 text-sm font-medium text-foreground hover:border-primary/50 hover:text-primary transition-colors backdrop-blur-sm"
+                className="flex items-center gap-2 rounded-full border border-border bg-card/80 px-5 py-3 text-sm font-medium text-foreground hover:border-primary/60 hover:text-primary transition-colors duration-200 backdrop-blur-sm"
               >
                 <FileText size={16} />
-                <span>Résumé</span>
+                <span>Resume</span>
               </MagneticButton>
 
               <button
                 onClick={handleCopyEmail}
                 aria-label="Copy email address"
-                className="flex items-center gap-2 rounded-full border border-border bg-card/60 px-4 py-3 text-xs font-mono font-medium text-muted-foreground hover:border-primary hover:text-primary transition-all backdrop-blur-sm"
+                className="flex items-center gap-2 rounded-full border border-border bg-card/80 px-4 py-3 text-xs font-mono font-medium text-muted-foreground hover:border-primary/60 hover:text-primary transition-all duration-200 backdrop-blur-sm"
               >
-                {copiedEmail ? <Check size={14} className="text-emerald-400" /> : <Copy size={14} />}
+                {copiedEmail ? <Check size={14} className="text-primary" /> : <Copy size={14} />}
                 <span>{copiedEmail ? 'Copied Email!' : 'pratikkhupse07@gmail.com'}</span>
               </button>
             </div>
@@ -242,10 +242,10 @@ export const Hero: React.FC = () => {
             className="perspective-1000 lg:col-span-5"
           >
             <div className="relative mx-auto max-w-sm">
-              {/* Linear-style Ambient Ray */}
+              {/* Electric Orange Ambient Ray */}
               <div
                 aria-hidden="true"
-                className="absolute -inset-2 rounded-[2.5rem] bg-gradient-to-r from-primary via-purple-500 to-accent opacity-20 blur-2xl transition duration-700 pointer-events-none"
+                className="absolute -inset-2 rounded-[2.5rem] bg-gradient-to-r from-primary via-primary-hover to-primary-pressed opacity-20 blur-2xl transition duration-500 pointer-events-none"
               />
 
               {/* 3D Motion Card */}
@@ -254,38 +254,38 @@ export const Hero: React.FC = () => {
                 onMouseMove={handleCardMouseMove}
                 onMouseLeave={handleCardMouseLeave}
                 style={{ rotateX, rotateY, transformStyle: 'preserve-3d' }}
-                className="glass-panel relative overflow-hidden rounded-[2rem] p-8 text-center cursor-default shadow-2xl"
+                className="glass-panel group relative overflow-hidden rounded-[2rem] p-8 text-center cursor-default shadow-2xl"
               >
                 {/* Dynamic Spotlight Glare */}
                 <motion.div
                   style={{
-                    background: `radial-gradient(circle at 50% 50%, rgba(255,255,255,0.08) 0%, transparent 60%)`,
+                    background: `radial-gradient(circle at 50% 50%, rgba(255, 107, 53, 0.1) 0%, transparent 65%)`,
                     transform: 'translateZ(1px)',
                   }}
-                  className="pointer-events-none absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity"
+                  className="pointer-events-none absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
                 />
 
                 {/* Avatar Monogram */}
                 <div
                   style={{ transform: 'translateZ(40px)' }}
-                  className="relative mx-auto mb-6 flex h-28 w-28 items-center justify-center rounded-full bg-gradient-to-br from-primary/20 via-purple-500/10 to-accent/20 border border-primary/30 shadow-inner"
+                  className="relative mx-auto mb-6 flex h-28 w-28 items-center justify-center rounded-full bg-gradient-to-br from-primary/20 via-primary-hover/10 to-transparent border border-primary/35 shadow-inner"
                 >
-                  <span className="font-display text-5xl font-bold tracking-wider text-primary">
+                  <span className="font-display text-4xl font-bold tracking-tight text-primary">
                     PK
                   </span>
                   <div className="absolute inset-0 rounded-full bg-primary/10 animate-ping opacity-25 pointer-events-none" style={{ animationDuration: '3s' }} />
                 </div>
 
                 <div style={{ transform: 'translateZ(30px)' }}>
-                  <h2 className="font-display text-4xl tracking-wide text-foreground">
+                  <h2 className="font-display text-3xl font-bold tracking-tight text-foreground">
                     PRATIK KHUPSE
                   </h2>
                   <p className="mt-1 text-sm font-semibold text-primary">
                     B.Tech AIML Engineer
                   </p>
-                  <p className="mt-1 flex items-center justify-center gap-1.5 text-xs text-muted-foreground">
-                    <MapPin size={13} className="text-primary" />
-                    Pune, Maharashtra, India
+                  <p className="mt-1.5 flex items-center justify-center gap-1.5 text-xs text-muted-foreground">
+                    <MapPin size={13} className="text-primary shrink-0" />
+                    <span>Pune, Maharashtra, India</span>
                   </p>
                 </div>
 
@@ -297,7 +297,7 @@ export const Hero: React.FC = () => {
                   {['Python', 'C++', 'PyTorch', 'React', 'DSA'].map((t) => (
                     <span
                       key={t}
-                      className="rounded-full bg-secondary/80 border border-border/80 px-2.5 py-0.5 text-[11px] font-mono text-muted-foreground"
+                      className="rounded-full bg-elevated border border-border px-2.5 py-0.5 text-[11px] font-mono text-muted-foreground hover:border-primary/40 hover:text-foreground transition-colors duration-200"
                     >
                       {t}
                     </span>

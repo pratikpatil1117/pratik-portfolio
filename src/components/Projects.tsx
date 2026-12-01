@@ -82,7 +82,7 @@ const ProjectTiltCard: React.FC<{
           aria-hidden="true"
           style={{
             background: isHovered
-              ? `radial-gradient(circle at ${(mouseX.get() + 0.5) * 100}% ${(mouseY.get() + 0.5) * 100}%, rgba(255,255,255,0.06) 0%, transparent 60%)`
+              ? `radial-gradient(circle at ${(mouseX.get() + 0.5) * 100}% ${(mouseY.get() + 0.5) * 100}%, rgba(255, 107, 53, 0.08) 0%, transparent 60%)`
               : 'none',
           }}
           className="pointer-events-none absolute inset-0 transition-opacity duration-200"
@@ -91,19 +91,19 @@ const ProjectTiltCard: React.FC<{
         {/* Top Header */}
         <div style={{ transform: 'translateZ(25px)' }}>
           <div className="flex items-center justify-between gap-2">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-primary/20 bg-primary/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-primary">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-primary/25 bg-primary/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-primary">
               <Sparkles size={11} />
               {project.tag}
             </span>
 
             {project.metrics && (
-              <span className="font-mono text-xs font-semibold text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-2.5 py-0.5 rounded-full">
+              <span className="font-mono text-[11px] font-semibold text-primary-hover bg-primary/10 border border-primary/25 px-2.5 py-0.5 rounded-full">
                 {project.metrics}
               </span>
             )}
           </div>
 
-          <h3 className="mt-4 font-display text-3xl sm:text-4xl tracking-wide text-foreground group-hover:text-primary transition-colors">
+          <h3 className="mt-4 font-display text-2xl sm:text-3xl font-bold tracking-tight text-foreground group-hover:text-primary transition-colors duration-200">
             {project.title}
           </h3>
 
@@ -113,24 +113,24 @@ const ProjectTiltCard: React.FC<{
         </div>
 
         {/* Bottom Tech Pills and Action */}
-        <div style={{ transform: 'translateZ(20px)' }} className="mt-8 pt-5 border-t border-border/50">
+        <div style={{ transform: 'translateZ(20px)' }} className="mt-8 pt-5 border-t border-border">
           <div className="flex flex-wrap gap-1.5 mb-5">
             {project.tech.map((t) => (
               <span
                 key={t}
-                className="rounded-full bg-secondary/80 border border-border/70 px-2.5 py-0.5 text-[11px] font-mono text-muted-foreground"
+                className="rounded-full bg-elevated border border-border px-2.5 py-0.5 text-[11px] font-mono text-muted-foreground"
               >
                 {t}
               </span>
             ))}
           </div>
 
-          <div className="flex items-center justify-between text-xs font-semibold text-primary group-hover:text-foreground transition-colors">
+          <div className="flex items-center justify-between text-xs font-semibold text-primary group-hover:text-primary-hover transition-colors duration-200">
             <span className="flex items-center gap-1">
               Case Study & System Spec
-              <ChevronRight size={14} className="transition-transform group-hover:translate-x-1" />
+              <ChevronRight size={14} className="transition-transform duration-200 group-hover:translate-x-1" />
             </span>
-            <div className="flex h-8 w-8 items-center justify-center rounded-full bg-primary/10 border border-primary/20 text-primary group-hover:bg-primary group-hover:text-primary-foreground transition-all">
+            <div className="flex h-8 w-8 items-center justify-center rounded-full bg-primary/10 border border-primary/25 text-primary group-hover:bg-primary group-hover:text-primary-foreground transition-all duration-200">
               <ArrowUpRight size={14} />
             </div>
           </div>
@@ -159,8 +159,8 @@ export const Projects: React.FC = () => {
       category: 'Full-Stack & Systems UI',
       desc: 'Next-generation personal portfolio engineered with 60fps hardware-accelerated animations, Apple spring physics, interactive AI simulator, and a glass dock interface.',
       tech: ['React 18', 'TypeScript', 'Tailwind CSS', 'Framer Motion', 'Vite'],
-      gradient: 'from-purple-600 to-indigo-600',
-      accentColor: '#a855f7',
+      gradient: 'from-primary to-primary-pressed',
+      accentColor: '#FF6B35',
       live: '#top',
       metrics: '100 Lighthouse Perf',
       github: 'https://github.com/pratikpatil1117',
@@ -183,8 +183,8 @@ export const Projects: React.FC = () => {
       category: 'Machine Learning & Simulation',
       desc: 'Real-time client-side machine learning simulator featuring 2D K-Nearest Neighbors (KNN) decision boundaries alongside a C++ star matrix generation engine.',
       tech: ['TypeScript', 'HTML5 Canvas', 'KNN Classifier', 'C++ Loop Logic'],
-      gradient: 'from-cyan-500 to-blue-600',
-      accentColor: '#06b6d4',
+      gradient: 'from-primary-hover to-primary',
+      accentColor: '#FF8557',
       live: '#playground',
       metrics: 'Zero Server Latency',
       github: 'https://github.com/pratikpatil1117',
@@ -207,8 +207,8 @@ export const Projects: React.FC = () => {
       category: 'Deep Learning & NLP',
       desc: 'AI-assisted lecture intelligence pipeline engineered to ingest raw engineering documents and generate structured knowledge graphs, formulas, and flashcards.',
       tech: ['Python 3.12', 'PyTorch', 'Transformers', 'FastAPI', 'Vector DB'],
-      gradient: 'from-emerald-500 to-teal-600',
-      accentColor: '#10b981',
+      gradient: 'from-primary-pressed to-primary',
+      accentColor: '#E95420',
       metrics: 'Architecture Active',
       github: 'https://github.com/pratikpatil1117',
       study: {
@@ -235,7 +235,7 @@ export const Projects: React.FC = () => {
               <Code2 size={13} />
               Engineered Works
             </div>
-            <h2 className="font-display text-5xl font-bold tracking-tight sm:text-6xl text-foreground">
+            <h2 className="font-display text-4xl font-bold tracking-tight sm:text-5xl text-foreground">
               FEATURED PROJECTS
             </h2>
             <p className="max-w-xl text-muted-foreground text-sm sm:text-base">
@@ -247,7 +247,7 @@ export const Projects: React.FC = () => {
             href="https://github.com/pratikpatil1117"
             target="_blank"
             rel="noreferrer"
-            className="self-start md:self-auto flex items-center gap-2 rounded-full border border-border bg-card/60 px-5 py-2.5 text-xs font-semibold text-foreground hover:border-primary/50 hover:text-primary transition-all backdrop-blur-sm"
+            className="self-start md:self-auto flex items-center gap-2 rounded-full border border-border bg-card/80 px-5 py-2.5 text-xs font-semibold text-foreground hover:border-primary/60 hover:text-primary transition-all duration-200 backdrop-blur-sm"
           >
             <GitHubIcon size={14} />
             <span>View All on GitHub</span>
@@ -290,19 +290,19 @@ export const Projects: React.FC = () => {
                 onClick={(e) => e.stopPropagation()}
               >
                 {/* Header */}
-                <div className="flex items-start justify-between gap-4 border-b border-border/60 pb-6">
+                <div className="flex items-start justify-between gap-4 border-b border-border pb-6">
                   <div>
                     <div className="flex items-center gap-2">
                       <span className="text-xs font-bold uppercase tracking-wider text-primary">
                         {activeProject.category}
                       </span>
                       {activeProject.metrics && (
-                        <span className="text-[11px] font-mono text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded-full border border-emerald-500/20">
+                        <span className="text-[11px] font-mono text-primary-hover bg-primary/10 px-2 py-0.5 rounded-full border border-primary/25">
                           {activeProject.metrics}
                         </span>
                       )}
                     </div>
-                    <h3 className="mt-2 font-display text-4xl sm:text-5xl tracking-wide text-foreground">
+                    <h3 className="mt-2 font-display text-3xl sm:text-4xl font-bold tracking-tight text-foreground">
                       {activeProject.title}
                     </h3>
                   </div>
@@ -310,7 +310,7 @@ export const Projects: React.FC = () => {
                   <button
                     onClick={() => setActiveProject(null)}
                     aria-label="Close modal"
-                    className="flex h-10 w-10 items-center justify-center rounded-full border border-border bg-card/60 text-foreground hover:bg-card hover:text-primary transition-colors"
+                    className="flex h-10 w-10 items-center justify-center rounded-full border border-border bg-elevated text-foreground hover:border-primary/50 hover:text-primary transition-colors duration-200"
                   >
                     <X size={18} />
                   </button>
@@ -320,7 +320,7 @@ export const Projects: React.FC = () => {
                 {activeProject.study && (
                   <div className="mt-7 space-y-7">
                     <div>
-                      <h4 className="flex items-center gap-2 font-display text-2xl text-primary tracking-wide">
+                      <h4 className="flex items-center gap-2 font-display text-xl font-bold text-primary tracking-tight">
                         <Sparkles size={18} />
                         1. System Purpose & Core Objective
                       </h4>
@@ -330,7 +330,7 @@ export const Projects: React.FC = () => {
                     </div>
 
                     <div>
-                      <h4 className="flex items-center gap-2 font-display text-2xl text-primary tracking-wide">
+                      <h4 className="flex items-center gap-2 font-display text-xl font-bold text-primary tracking-tight">
                         <Layers size={18} />
                         2. Engineering & Architectural Highlights
                       </h4>
@@ -345,7 +345,7 @@ export const Projects: React.FC = () => {
                     </div>
 
                     <div>
-                      <h4 className="flex items-center gap-2 font-display text-2xl text-primary tracking-wide">
+                      <h4 className="flex items-center gap-2 font-display text-xl font-bold text-primary tracking-tight">
                         <Cpu size={18} />
                         3. Technical Hurdles & Performance Optimization
                       </h4>
@@ -355,7 +355,7 @@ export const Projects: React.FC = () => {
                     </div>
 
                     <div>
-                      <h4 className="flex items-center gap-2 font-display text-2xl text-primary tracking-wide">
+                      <h4 className="flex items-center gap-2 font-display text-xl font-bold text-primary tracking-tight">
                         <CheckCircle2 size={18} />
                         4. Key Engineering Takeaways
                       </h4>
@@ -367,10 +367,10 @@ export const Projects: React.FC = () => {
                 )}
 
                 {/* Tech Pills & Live Buttons */}
-                <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-border/60 pt-6">
+                <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-border pt-6">
                   <div className="flex flex-wrap gap-1.5">
                     {activeProject.tech.map((t) => (
-                      <span key={t} className="rounded-full bg-secondary/80 border border-border/80 px-3 py-1 text-xs font-mono">
+                      <span key={t} className="rounded-full bg-elevated border border-border px-3 py-1 text-xs font-mono">
                         {t}
                       </span>
                     ))}
@@ -382,7 +382,7 @@ export const Projects: React.FC = () => {
                         href={activeProject.github}
                         target="_blank"
                         rel="noreferrer"
-                        className="flex items-center gap-2 rounded-full border border-border bg-card/60 px-5 py-2.5 text-xs font-semibold text-foreground hover:border-primary hover:text-primary transition-colors"
+                        className="flex items-center gap-2 rounded-full border border-border bg-elevated px-5 py-2.5 text-xs font-semibold text-foreground hover:border-primary/60 hover:text-primary transition-colors duration-200"
                       >
                         <GitHubIcon size={14} />
                         <span>Source Code</span>
@@ -392,7 +392,7 @@ export const Projects: React.FC = () => {
                       <a
                         href={activeProject.live}
                         onClick={() => setActiveProject(null)}
-                        className="flex items-center gap-2 rounded-full bg-primary px-6 py-2.5 text-xs font-semibold text-primary-foreground shadow-md hover:bg-primary/90 transition-all hover:scale-105"
+                        className="flex items-center gap-2 rounded-full bg-primary px-6 py-2.5 text-xs font-semibold text-primary-foreground shadow-md hover:bg-primary-hover active:bg-primary-pressed transition-all duration-200 hover:scale-105"
                       >
                         <span>Launch App</span>
                         <ArrowUpRight size={14} />

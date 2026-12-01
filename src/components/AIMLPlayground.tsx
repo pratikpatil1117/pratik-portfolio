@@ -72,8 +72,8 @@ export const AIMLPlayground: React.FC = () => {
 
           ctx.fillStyle =
             predictedLabel === 0
-              ? 'rgba(56, 189, 248, 0.08)' // Class 0 soft blue
-              : 'rgba(168, 85, 247, 0.08)'; // Class 1 soft purple
+              ? 'rgba(255, 107, 53, 0.14)' // Class 0 Electric Orange
+              : 'rgba(161, 161, 170, 0.12)'; // Class 1 Titanium Silver
           ctx.fillRect(x, y, step, step);
         }
       }
@@ -83,14 +83,14 @@ export const AIMLPlayground: React.FC = () => {
     points.forEach((p) => {
       ctx.beginPath();
       ctx.arc(p.x, p.y, 7, 0, Math.PI * 2);
-      ctx.fillStyle = p.label === 0 ? '#38bdf8' : '#a855f7';
-      ctx.shadowColor = p.label === 0 ? '#38bdf8' : '#a855f7';
+      ctx.fillStyle = p.label === 0 ? '#FF6B35' : '#E4E4E7';
+      ctx.shadowColor = p.label === 0 ? '#FF6B35' : '#A1A1AA';
       ctx.shadowBlur = 8;
       ctx.fill();
       ctx.shadowBlur = 0;
 
       ctx.lineWidth = 2;
-      ctx.strokeStyle = '#ffffff';
+      ctx.strokeStyle = '#0A0A0B';
       ctx.stroke();
     });
   }, [points, algorithm, kNeighbors]);
@@ -129,10 +129,10 @@ export const AIMLPlayground: React.FC = () => {
   };
 
   return (
-    <div className="glass-card rounded-3xl p-6 sm:p-8 space-y-6">
-      <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between border-b border-border/60 pb-5">
+    <div className="glass-panel rounded-3xl p-6 sm:p-8 space-y-6">
+      <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between border-b border-border pb-5">
         <div>
-          <div className="flex items-center gap-2 text-primary font-display text-2xl tracking-wide">
+          <div className="flex items-center gap-2 text-primary font-display text-2xl font-bold tracking-tight">
             <Brain size={22} />
             <span>Interactive Machine Learning Lab</span>
           </div>
@@ -144,13 +144,13 @@ export const AIMLPlayground: React.FC = () => {
         <div className="flex gap-2">
           <button
             onClick={loadPreset}
-            className="rounded-full border border-border bg-card px-3.5 py-1.5 text-xs font-semibold text-foreground hover:border-primary hover:text-primary transition-all"
+            className="rounded-full border border-border bg-elevated px-3.5 py-1.5 text-xs font-semibold text-foreground hover:border-primary/60 hover:text-primary transition-all duration-200"
           >
             Reset Preset
           </button>
           <button
             onClick={handleClear}
-            className="rounded-full border border-border bg-card px-3.5 py-1.5 text-xs font-semibold text-destructive hover:bg-destructive/10 transition-all"
+            className="rounded-full border border-border bg-elevated px-3.5 py-1.5 text-xs font-semibold text-destructive hover:bg-destructive/10 transition-all duration-200"
           >
             Clear
           </button>
@@ -167,25 +167,25 @@ export const AIMLPlayground: React.FC = () => {
           <div className="grid grid-cols-2 gap-2">
             <button
               onClick={() => setCurrentClass(0)}
-              className={`flex items-center justify-center gap-2 rounded-xl py-2 px-3 text-xs font-bold transition-all ${
+              className={`flex items-center justify-center gap-2 rounded-xl py-2 px-3 text-xs font-bold transition-all duration-200 ${
                 currentClass === 0
-                  ? 'bg-sky-500/20 text-sky-400 border border-sky-400/40 shadow-sm'
-                  : 'glass-card text-muted-foreground'
+                  ? 'bg-primary/15 text-primary border border-primary/45 shadow-sm'
+                  : 'bg-elevated border border-border text-muted-foreground hover:text-foreground'
               }`}
             >
-              <span className="h-3 w-3 rounded-full bg-sky-400 shadow-sm" />
-              Class A (Blue)
+              <span className="h-3 w-3 rounded-full bg-primary shadow-sm" />
+              Class A (Orange)
             </button>
             <button
               onClick={() => setCurrentClass(1)}
-              className={`flex items-center justify-center gap-2 rounded-xl py-2 px-3 text-xs font-bold transition-all ${
+              className={`flex items-center justify-center gap-2 rounded-xl py-2 px-3 text-xs font-bold transition-all duration-200 ${
                 currentClass === 1
-                  ? 'bg-purple-500/20 text-purple-400 border border-purple-400/40 shadow-sm'
-                  : 'glass-card text-muted-foreground'
+                  ? 'bg-elevated text-foreground border border-foreground/40 shadow-sm'
+                  : 'bg-elevated/60 border border-border text-muted-foreground hover:text-foreground'
               }`}
             >
-              <span className="h-3 w-3 rounded-full bg-purple-400 shadow-sm" />
-              Class B (Purple)
+              <span className="h-3 w-3 rounded-full bg-zinc-300 shadow-sm" />
+              Class B (Silver)
             </button>
           </div>
         </div>
@@ -198,7 +198,7 @@ export const AIMLPlayground: React.FC = () => {
           <select
             value={algorithm}
             onChange={(e) => setAlgorithm(e.target.value as any)}
-            className="w-full rounded-xl border border-border bg-card px-3.5 py-2.5 text-sm font-medium text-foreground outline-none focus:border-primary"
+            className="w-full rounded-xl border border-border bg-surface px-3.5 py-2.5 text-sm font-medium text-foreground outline-none transition-colors duration-200 focus:border-primary"
           >
             <option value="knn">K-Nearest Neighbors (KNN)</option>
             <option value="linear">Centroid Decision Boundary</option>
@@ -225,7 +225,7 @@ export const AIMLPlayground: React.FC = () => {
       </div>
 
       {/* Interactive 2D Canvas */}
-      <div className="relative overflow-hidden rounded-2xl border border-border bg-[#0a0715] flex flex-col items-center">
+      <div className="relative overflow-hidden rounded-2xl border border-border bg-[#0A0A0B] flex flex-col items-center">
         <canvas
           ref={canvasRef}
           width={600}
@@ -234,9 +234,9 @@ export const AIMLPlayground: React.FC = () => {
           className="w-full max-w-[600px] h-[280px] sm:h-[320px] cursor-crosshair"
         />
 
-        <div className="w-full bg-card/60 border-t border-border/60 px-4 py-2 flex items-center justify-between text-[11px] text-muted-foreground">
+        <div className="w-full bg-card/80 border-t border-border px-4 py-2.5 flex items-center justify-between text-[11px] text-muted-foreground">
           <span>💡 Tip: Click anywhere to add training samples</span>
-          <span>Samples: {points.length} points</span>
+          <span className="font-mono text-primary">Samples: {points.length} points</span>
         </div>
       </div>
     </div>

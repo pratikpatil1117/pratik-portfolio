@@ -118,14 +118,14 @@ export const MiniTerminal: React.FC = () => {
   };
 
   return (
-    <section className="relative py-28 overflow-hidden bg-card/5">
+    <section className="relative py-28 overflow-hidden bg-surface/60 border-b border-border/50">
       <div className="mx-auto max-w-6xl px-6">
         <div className="space-y-3">
           <div className="inline-flex items-center gap-2 rounded-full border border-primary/25 bg-primary/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-primary">
             <TerminalIcon size={13} />
             Command Terminal
           </div>
-          <h2 className="font-display text-5xl font-bold tracking-tight sm:text-6xl text-foreground">
+          <h2 className="font-display text-4xl font-bold tracking-tight sm:text-5xl text-foreground">
             MINI TERMINAL
           </h2>
           <p className="max-w-xl text-sm sm:text-base text-muted-foreground">
@@ -140,7 +140,7 @@ export const MiniTerminal: React.FC = () => {
               <button
                 key={chip}
                 onClick={() => handleCommand(chip)}
-                className="chip rounded-full px-3.5 py-1.5 text-xs font-mono font-medium hover:border-primary hover:text-primary transition-all active:scale-95"
+                className="chip rounded-full px-3.5 py-1.5 text-xs font-mono font-medium hover:border-primary/60 hover:text-primary transition-all duration-200 active:scale-95"
               >
                 ${' '}
                 <span className="text-primary font-bold">{chip}</span>
@@ -150,9 +150,9 @@ export const MiniTerminal: React.FC = () => {
         </div>
 
         {/* Terminal Window */}
-        <div className="glass-panel mt-6 overflow-hidden rounded-[2rem] border border-border/80 shadow-2xl">
+        <div className="glass-panel mt-6 overflow-hidden rounded-[2rem] border border-border shadow-2xl">
           {/* Top Title Bar */}
-          <div className="flex items-center justify-between border-b border-border/60 bg-card/70 px-5 py-3.5 backdrop-blur-md">
+          <div className="flex items-center justify-between border-b border-border bg-card px-5 py-3.5 backdrop-blur-md">
             <div className="flex items-center gap-2">
               <span className="h-3 w-3 rounded-full bg-rose-500/80" />
               <span className="h-3 w-3 rounded-full bg-amber-500/80" />
@@ -162,7 +162,7 @@ export const MiniTerminal: React.FC = () => {
               </span>
             </div>
 
-            <span className="text-[11px] font-mono text-muted-foreground hidden sm:inline">
+            <span className="text-[11px] font-mono text-muted-subtle hidden sm:inline">
               UTF-8 · Interactive
             </span>
           </div>
